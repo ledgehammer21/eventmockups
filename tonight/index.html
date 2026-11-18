@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rounds · B · Tonight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--ground:#2E1110;--panel:#3D1B19;--ink:#FBF6EF;--mute:#D9D1C6;--rev:#F3B244;--otto:#E9E8DA;--honcho:#889AAB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.45 'Libre Franklin',Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,80px)}
+a{color:var(--ink)}a:hover{color:var(--rev)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rev);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between;padding:24px 0}
+.mark{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:600;font-size:26px}
+nav{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;font-weight:500;font-size:17px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a.pill{padding:0 22px;border-radius:999px;background:var(--ink);color:var(--ground)}
+nav a.pill:hover{background:var(--rev)}
+.intro{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-end;justify-content:space-between;padding:48px 0 40px}
+.intro>div:first-child{flex:1 1 380px}
+.intro h1{font-weight:600;font-size:clamp(36px,4.4vw,60px);line-height:1.05;text-wrap:balance;margin-bottom:12px}
+.intro p{color:var(--mute);font-size:19px}
+.stories{display:flex;flex-wrap:wrap;gap:20px 28px}
+.stories button{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px;border:0;background:transparent;font-weight:500;font-size:16px}
+.stories .disc{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;transition:transform .15s ease-out}
+.stories button:hover .disc{transform:scale(1.04)}
+.stories button[aria-pressed=true] .disc{box-shadow:0 0 0 4px var(--ground),0 0 0 7px var(--ink)}
+.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));border-radius:14px;overflow:hidden}
+.feature .copy{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding:clamp(28px,4vw,52px);background:var(--rev);color:var(--ground)}
+.feature .when{font-weight:600;font-size:17px}
+.feature h2{font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.02}
+.feature .copy p:last-of-type{max-width:28em;font-size:19px;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ground);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.btn:hover{background:#5A000A;color:var(--ink)}
+.feature .btn{min-height:48px;margin-top:8px;padding:0 26px;font-size:18px}
+.photo{display:flex;align-items:center;justify-content:center;min-height:300px;background:var(--panel);border:2px dashed var(--mute);color:var(--mute);font-weight:500}
+.main{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;padding:56px 0 40px}
+.list{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.list-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.list-head h2{font-weight:600;font-size:36px;line-height:1.1}
+.list-head p{color:var(--mute)}
+.cats{display:flex;flex-wrap:wrap;gap:10px}
+.cats button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--mute);background:transparent;font-weight:500;font-size:16px}
+.cats button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.tickets{display:flex;flex-direction:column;gap:16px}
+.ticket{position:relative;display:flex;min-height:124px;border-radius:14px;background:var(--ink);color:var(--ground)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:101px;width:22px;height:22px;border-radius:50%;background:var(--ground)}
+.ticket::before{top:-11px}.ticket::after{bottom:-11px}
+.stub{flex:0 0 112px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px 0 0 14px;font-weight:600}
+.stub small{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.stub b{font-size:46px;line-height:1;font-weight:600}
+.perf{flex:0 0 0;margin:18px 0;border-left:2px dashed var(--ground)}
+.body{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 24px}
+.body h3{font-weight:600;font-size:25px;line-height:1.15;margin-bottom:4px}
+.body p,.body .cat{font-size:17px;color:#4A2A27}
+.body .act{display:flex;align-items:center;gap:18px}
+.body .cat{font-size:15px;font-weight:500}
+.empty{padding:28px;border:2px dashed var(--mute);border-radius:14px;color:var(--mute)}
+aside{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px;padding:28px;border-radius:14px;background:var(--panel);position:sticky;top:24px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cal-head h2{font-weight:600;font-size:24px}
+.cal-head div{display:flex;gap:8px}
+.cal-head button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--mute);background:transparent}
+.cal-head button:disabled{opacity:.35;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dow{font-size:14px;font-weight:500;color:var(--mute)}
+.cell{display:flex;flex-direction:column;align-items:center;gap:4px;height:56px}
+.cell .n{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:500;font-size:17px}
+.cell.today .n{background:var(--ink);color:var(--ground)}
+.cell .dots{display:flex;gap:3px;height:7px}
+.cell .dots i{width:7px;height:7px;border-radius:50%}
+.legend{list-style:none;margin:0;padding:16px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;border-top:1px solid #6B4744;font-size:15px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:50%}
+footer{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;padding:32px 0 56px;border-top:1px solid #6B4744;font-size:16px;color:var(--mute)}
+footer div{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}
+@media (max-width:900px){aside{position:static}}
+@media (max-width:520px){.body .act{width:100%;justify-content:space-between}}
+
+.body h3 a{text-decoration:none;color:inherit}.body h3 a:hover{text-decoration:underline}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;font-weight:500}
+.big{position:relative;border-radius:14px;background:var(--ink);color:var(--ground);overflow:hidden}
+.big .photo{min-height:300px;border:0;border-bottom:2px dashed var(--ground);background:#EDE4D8;color:#4A2A27}
+.big .lower{position:relative;display:flex;flex-wrap:wrap}
+.big .stub{flex:0 0 168px;border-radius:0;padding:36px 0}
+.big .stub b{font-size:84px}.big .stub small{font-size:17px}
+.big .info{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:clamp(24px,3.5vw,44px);border-left:2px dashed var(--ground)}
+.big .cat{font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#4A2A27}
+.big h1{font-weight:600;font-size:clamp(34px,4.2vw,56px);line-height:1.04;text-wrap:balance}
+.big .lede{font-size:20px;max-width:30em;color:#2E1110;text-wrap:pretty}
+.facts{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:18px}
+.facts b{display:block;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#4A2A27}
+.big .btn{min-height:54px;margin-top:10px;padding:0 30px;font-size:18px;border:2px solid var(--ground);cursor:pointer}
+.big .btn[aria-pressed=true]{background:transparent;color:var(--ground)}
+.host{display:flex;align-items:center;gap:18px}
+.host .disc{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%}
+.host h2{font-weight:600;font-size:24px}.host p{color:var(--mute);font-size:17px}
+.side h3{font-weight:600;font-size:18px;padding-top:18px;border-top:1px solid #6B4744}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:52px;text-decoration:none;border-bottom:1px solid #6B4744}
+.side li a span:last-child{color:var(--mute);font-size:16px;white-space:nowrap}
+
+/*restyle*/
+.intro h1,.feature h2,.big h1,.list-head h2{font-weight:700}
+.stories button[aria-pressed=true] .disc{box-shadow:none}
+.stories button[aria-pressed=false]{opacity:.38}
+.stories button[aria-pressed=true]{font-weight:700}
+.photo{border:0}
+.cats button{border:0;background:var(--panel)}
+.cats button:hover{background:#55302D}
+.cats button[aria-pressed=true]{background:var(--ink)}
+.perf{display:none}
+.cal-head button{border:0;background:#55302D}
+.legend{border-top:0;padding-top:0}
+footer{border-top:0}
+.empty{border:0;background:var(--panel)}
+.back{padding:0 20px;border-radius:999px;background:var(--panel);text-decoration:none}
+.big .photo{border:0}
+.big .info{border-left:0}
+.big .btn{border:0}
+.big .btn[aria-pressed=true]{background:#EDE4D8;color:var(--ground)}
+.side h3{border-top:0;padding-top:6px}
+.side li a{border-bottom:0;margin-top:6px;padding:0 16px;border-radius:8px;background:#4D2825}
+.side li a:hover{background:#5C3431;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header>
+<a class="mark" href="#top"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="8" r="6" fill="#F3B244"/><circle cx="37.9" cy="32" r="6" fill="#E9E8DA"/><circle cx="10.1" cy="32" r="6" fill="#889AAB"/></svg>The Rounds</a>
+<nav aria-label="Main"><a href="#events">Events</a><a href="#top">Amenities</a><a class="pill" href="#top">My RSVPs</a></nav>
+</header>
+<div id="view-cal">
+<section class="intro">
+<div>
+<h1>Where are you headed this week?</h1>
+<p>Wednesday, November 18. Pick one building, two, or all three.</p>
+</div>
+<div class="stories" role="group" aria-label="Filter by building">
+<button type="button" data-f="all"><span class="disc" style="background:#3D1B19"><svg aria-hidden="true" width="52" height="52" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="8" r="6" fill="#F3B244"/><circle cx="37.9" cy="32" r="6" fill="#E9E8DA"/><circle cx="10.1" cy="32" r="6" fill="#889AAB"/></svg></span>All three</button>
+<button type="button" data-f="rev"><span class="disc" style="background:#F3B244"><img src="rev_maroon.png" alt="" width="66"></span>Rev</button>
+<button type="button" data-f="otto"><span class="disc" style="background:#E9E8DA"><img src="ottobadge_dark.png" alt="" width="76"></span>Otto</button>
+<button type="button" data-f="honcho"><span class="disc" style="background:#889AAB"><img src="honchoH_dark.png" alt="" width="50"></span>Honcho</button>
+</div>
+</section>
+<section class="feature" aria-label="Featured event">
+<div class="copy">
+<p class="when">Friday, November 20 · All three buildings</p>
+<h2>Progressive Dinner</h2>
+<p>Apps at Rev, mains at Otto, dessert at Honcho. Start at 6:00 PM and walk the whole route, or join at whichever stop is closest.</p>
+<a class="btn" href="#dinner-apps">Save my seat</a>
+</div>
+<div class="photo">[EVENT PHOTO]</div>
+</section>
+<section class="main" id="events">
+<div class="list">
+<div class="list-head"><h2 id="monthName"></h2><p id="count" aria-live="polite"></p></div>
+<div class="cats" id="cats" role="group" aria-label="Filter by type"></div>
+<div class="tickets" id="tickets"></div>
+</div>
+<aside aria-label="Month calendar">
+<div class="cal-head"><h2 id="calTitle"></h2><div>
+<button type="button" id="prev" aria-label="Previous month"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" id="next" aria-label="Next month"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div></div>
+<div class="grid7 dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="grid7" id="cells"></div>
+<ul class="legend"><li><i style="background:#F3B244"></i>Rev</li><li><i style="background:#E9E8DA"></i>Otto</li><li><i style="background:#889AAB"></i>Honcho</li></ul>
+</aside>
+</section>
+</div>
+<div id="view-event" hidden></div>
+<footer>
+<div><img src="rev_light.png" alt="Rev" height="40"><img src="otto_light.png" alt="Otto" height="32"><img src="honcho_light.png" alt="Honcho" height="18"></div>
+<p>Open to current residents of all three. A Parallel Community</p>
+</footer>
+</div>
+<script>
+var EVENTS = [
+  { id: 'trivia-night', m: 0, day: 19, wd: 'Thu', time: '7:00 PM', title: 'Trivia Night', short: 'Trivia Night', place: 'Community Lounge', p: 'otto', cat: 'Social', desc: 'Teams of up to six, five rounds, and bragging rights across all three buildings. Come solo and we will find you a table.' },
+  { id: 'dinner-apps', m: 0, day: 20, wd: 'Fri', time: '6:00 PM', title: 'Progressive Dinner: Apps', short: 'Dinner: Apps', place: 'SkyDeck', p: 'rev', cat: 'Food', desc: 'Stop one of three. Small plates by the fire pit on the 19th floor, then everyone walks to Otto for mains.' },
+  { id: 'dinner-mains', m: 0, day: 20, wd: 'Fri', time: '7:00 PM', title: 'Progressive Dinner: Mains', short: 'Dinner: Mains', place: 'Clubhouse Cafe', p: 'otto', cat: 'Food', desc: 'Stop two of three. The main course is served at Otto before the group heads to Honcho for dessert.' },
+  { id: 'dinner-dessert', m: 0, day: 20, wd: 'Fri', time: '8:00 PM', title: 'Progressive Dinner: Dessert', short: 'Dinner: Dessert', place: 'Pool Deck', p: 'honcho', cat: 'Food', desc: 'Stop three of three. Dessert and coffee on the pool deck to close out the night.' },
+  { id: 'game-day-tailgate', m: 0, day: 21, wd: 'Sat', time: '10:00 AM', title: 'Game Day Tailgate', short: 'Tailgate', place: 'Pool Deck', p: 'honcho', cat: 'Game Day', desc: 'Breakfast tacos, yard games and the pregame show on the big screen before everyone walks to the stadium.' },
+  { id: 'recovery-brunch', m: 0, day: 22, wd: 'Sun', time: '11:00 AM', title: 'Recovery Brunch', short: 'Recovery Brunch', place: 'Clubhouse Cafe', p: 'otto', cat: 'Food', desc: 'A slow Sunday spread with coffee on us. No sign-up needed, but an RSVP helps us order enough.' },
+  { id: 'sunset-yoga', m: 0, day: 23, wd: 'Mon', time: '6:00 PM', title: 'Sunset Yoga', short: 'Sunset Yoga', place: 'SkyDeck', p: 'rev', cat: 'Fitness', desc: 'An all-levels flow timed to the sunset. Mats are provided for the first twenty people.' },
+  { id: 'friendsgiving-potluck', m: 0, day: 24, wd: 'Tue', time: '6:00 PM', title: 'Friendsgiving Potluck', short: 'Friendsgiving', place: 'Community Lounge', p: 'honcho', cat: 'Food', desc: 'We bring the turkey, you bring a side. One last dinner together before everyone heads home for the break.' },
+  { id: 'leftovers-watch-party', m: 0, day: 27, wd: 'Fri', time: '2:00 PM', title: 'Leftovers Watch Party', short: 'Watch Party', place: 'Pool Deck', p: 'otto', cat: 'Game Day', desc: 'For everyone staying in town over the break. Bring your leftovers and watch the game on the big screen.' },
+  { id: 'welcome-back-waffles', m: 0, day: 29, wd: 'Sun', time: '10:00 AM', title: 'Welcome Back Waffles', short: 'Waffles', place: 'Clubroom', p: 'rev', cat: 'Food', desc: 'A waffle bar to ease back in after the break. Toppings are out until they are gone.' },
+  { id: 'study-hall-kickoff', m: 0, day: 30, wd: 'Mon', time: '8:00 PM', title: 'Study Hall Kickoff', short: 'Study Hall', place: 'Genius Lounge', p: 'otto', cat: 'Study', desc: 'Quiet tables, free coffee and snacks to start the run-up to finals. Stay for an hour or the whole night.' },
+  { id: 'vinyl-night', m: 0, day: 30, wd: 'Mon', time: '8:00 PM', title: 'Vinyl Night', short: 'Vinyl Night', place: 'Community Lounge', p: 'honcho', cat: 'Social', desc: 'Bring a record or pick from the crate. Low lights, good speakers and no playlist.' },
+  { id: 'wreath-workshop', m: 1, day: 2, wd: 'Wed', time: '7:00 PM', title: 'Wreath Workshop', place: 'Community Lounge', p: 'otto', cat: 'Social', desc: 'Make a wreath for your door. Greenery, wire and ribbon are all supplied.' },
+  { id: 'rooftop-movie-night', m: 1, day: 3, wd: 'Thu', time: '8:00 PM', title: 'Rooftop Movie Night', place: 'Sundeck', p: 'rev', cat: 'Social', desc: 'A holiday movie under the sky with blankets and popcorn. Residents vote on the pick the week before.' },
+  { id: 'holiday-pop-up-market', m: 1, day: 5, wd: 'Sat', time: '2:00 PM', title: 'Holiday Pop-Up Market', place: 'Pool Deck', p: 'honcho', cat: 'Social', desc: 'Student makers and local vendors set up for the afternoon. A good place to finish your gift list.' },
+  { id: 'midnight-pancakes', m: 1, day: 7, wd: 'Mon', time: '11:00 PM', title: 'Midnight Pancakes', place: 'Clubroom', p: 'rev', cat: 'Food', desc: 'A finals week study break. Pancakes come off the griddle from 11 until the batter runs out.' },
+  { id: 'puppy-study-break', m: 1, day: 9, wd: 'Wed', time: '3:00 PM', title: 'Puppy Study Break', place: 'Pool Deck', p: 'otto', cat: 'Study', desc: 'Adoptable dogs visit for an hour in the courtyard. Close the laptop and come say hi.' },
+  { id: 'semester-send-off', m: 1, day: 11, wd: 'Fri', time: '8:00 PM', title: 'Semester Send-Off', place: 'Community Lounge', p: 'honcho', cat: 'Social', desc: 'Finals are done. One last night with all three buildings before winter break.' }
+];
+var NAMES = { rev: 'Rev', otto: 'Otto', honcho: 'Honcho' };
+var ADDR = { rev: '315 College Main St', otto: '401 First St', honcho: '250 Church Ave' };
+var WDFULL = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+var MONAME = ['November', 'December'];
+var going = {};
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function findEvent(id) { for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === id) return EVENTS[i]; return null; }
+function others(e, n) { return EVENTS.filter(function (x) { return x.p === e.p && x.id !== e.id; }).slice(0, n); }
+
+var KEY = { rev: ['#F3B244', '#2E1110'], otto: ['#E9E8DA', '#000'], honcho: ['#889AAB', '#2E1110'] };
+var DISC = { rev: ['rev_maroon.png', 60], otto: ['ottobadge_dark.png', 70], honcho: ['honchoH_dark.png', 46] };
+var MONTHS = [{ name: 'November', short: 'Nov', offset: 0, days: 30, today: 18 }, { name: 'December', short: 'Dec', offset: 2, days: 31, today: 0 }];
+var CATS = ['All', 'Social', 'Food', 'Fitness', 'Study', 'Game Day'];
+var sel = { rev: true, otto: true, honcho: true }, cat = 'All', month = 0;
+function isAll() { return sel.rev && sel.otto && sel.honcho; }
+function toggle(id) {
+  if (id === 'all') sel = { rev: true, otto: true, honcho: true };
+  else if (isAll()) { sel = { rev: false, otto: false, honcho: false }; sel[id] = true; }
+  else { sel[id] = !sel[id]; if (!sel.rev && !sel.otto && !sel.honcho) sel = { rev: true, otto: true, honcho: true }; }
+  render();
+}
+function stub(e) { return '<div class="stub" style="background:' + KEY[e.p][0] + ';color:' + KEY[e.p][1] + '"><small>' + e.wd + '</small><b>' + e.day + '</b><small>' + MONTHS[e.m].short + '</small></div>'; }
+function render() {
+  var all = isAll(), mo = MONTHS[month];
+  document.querySelectorAll('.stories button').forEach(function (b) {
+    var f = b.dataset.f; b.setAttribute('aria-pressed', f === 'all' ? all : sel[f]);
+  });
+  document.getElementById('cats').innerHTML = CATS.map(function (c) {
+    return '<button type="button" data-c="' + c + '" aria-pressed="' + (c === cat) + '">' + c + '</button>';
+  }).join('');
+  var list = EVENTS.filter(function (e) { return e.m === month && sel[e.p] && (cat === 'All' || e.cat === cat); });
+  document.getElementById('monthName').textContent = mo.name;
+  document.getElementById('calTitle').textContent = mo.name + ' 2026';
+  document.getElementById('count').textContent = list.length + (list.length === 1 ? ' event' : ' events');
+  document.getElementById('prev').disabled = month === 0;
+  document.getElementById('next').disabled = month === 1;
+  document.getElementById('tickets').innerHTML = list.length ? list.map(function (e) {
+    return '<article class="ticket">' + stub(e) + '<div class="perf" aria-hidden="true"></div>' +
+      '<div class="body"><div><h3><a href="#' + e.id + '">' + esc(e.title) + '</a></h3><p>' + e.time + ' · ' + esc(e.place) + ' at ' + NAMES[e.p] + '</p></div>' +
+      '<div class="act"><span class="cat">' + e.cat + '</span><a class="btn" href="#' + e.id + '">' + (going[e.id] ? 'Going' : 'RSVP') + '</a></div></div></article>';
+  }).join('') : '<p class="empty">Nothing matches that mix this month. Try another building or switch back to All.</p>';
+  var cells = '';
+  for (var i = 0; i < mo.offset; i++) cells += '<div class="cell"></div>';
+  for (var d = 1; d <= mo.days; d++) {
+    var seen = {}, dots = '', names = [];
+    list.forEach(function (e) { if (e.day === d && !seen[e.p]) { seen[e.p] = 1; names.push(NAMES[e.p]); dots += '<i style="background:' + KEY[e.p][0] + '"></i>'; } });
+    cells += '<div class="cell' + (d === mo.today ? ' today' : '') + '"' + (names.length ? ' title="Events at ' + names.join(', ') + '"' : '') + '><span class="n">' + d + '</span><span class="dots">' + dots + '</span></div>';
+  }
+  document.getElementById('cells').innerHTML = cells;
+}
+function renderEvent(e) {
+  var more = others(e, 4);
+  document.getElementById('view-event').innerHTML =
+    '<a class="back" href="#events">Back to all events</a>' +
+    '<section class="main" style="padding-top:20px"><div class="list"><article class="big"><div class="photo">[EVENT PHOTO]</div><div class="lower">' + stub(e) +
+    '<div class="info"><p class="cat">' + e.cat + '</p><h1>' + esc(e.title) + '</h1><p class="lede">' + esc(e.desc) + '</p>' +
+    '<ul class="facts"><li><b>When</b>' + WDFULL[e.wd] + ', ' + MONTHS[e.m].name + ' ' + e.day + ' at ' + e.time + '</li><li><b>Where</b>' + esc(e.place) + ' at ' + NAMES[e.p] + '</li></ul>' +
+    '<button type="button" class="btn" id="go" aria-pressed="' + !!going[e.id] + '">' + (going[e.id] ? 'You\'re in. Tap to cancel' : 'Save my seat') + '</button></div></div></article></div>' +
+    '<aside class="side" aria-label="Host building"><div class="host"><span class="disc" style="background:' + KEY[e.p][0] + '"><img src="' + DISC[e.p][0] + '" alt="" width="' + DISC[e.p][1] + '"></span><div><h2>Hosted at ' + NAMES[e.p] + '</h2><p>' + ADDR[e.p] + '</p></div></div>' +
+    '<p>Open to residents of Rev, Otto and Honcho.</p>' +
+    (more.length ? '<h3>More at ' + NAMES[e.p] + '</h3><ul>' + more.map(function (x) { return '<li><a href="#' + x.id + '"><span>' + esc(x.title) + '</span><span>' + x.wd + ' ' + MONTHS[x.m].short + ' ' + x.day + '</span></a></li>'; }).join('') + '</ul>' : '') +
+    '</aside></section>';
+  document.getElementById('go').addEventListener('click', function () { going[e.id] = !going[e.id]; renderEvent(e); });
+}
+function route() {
+  var e = findEvent(location.hash.slice(1));
+  document.getElementById('view-cal').hidden = !!e;
+  document.getElementById('view-event').hidden = !e;
+  if (e) { renderEvent(e); window.scrollTo(0, 0); } else { render(); }
+}
+document.querySelectorAll('.stories button').forEach(function (b) { b.addEventListener('click', function () { toggle(b.dataset.f); }); });
+document.getElementById('cats').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { cat = b.dataset.c; render(); } });
+document.getElementById('prev').addEventListener('click', function () { month = 0; render(); });
+document.getElementById('next').addEventListener('click', function () { month = 1; render(); });
+window.addEventListener('hashchange', route);
+route();
+
+</script>
+</body>
+</html>

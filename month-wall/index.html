@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rounds · A · Month Wall</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Jost:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--ground:#500000;--ink:#FBF6EF;--rule:rgba(251,246,239,.3);--rev:#F3B244;--otto:#E9E8DA;--honcho:#889AAB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.45 'futura-pt','Futura PT','Futura','Jost',Arial,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,80px)}
+a{color:var(--ink)}a:hover{color:var(--rev)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rev);outline-offset:3px}
+.display{font-family:'Abril Fatface',Georgia,serif;font-weight:400}
+header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding:28px 0}
+.mark{font-size:30px;line-height:.95;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;font-weight:600;font-size:16px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a[aria-current]{border-bottom:2px solid var(--ink)}
+nav a.signin{min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--ground)}
+nav a.signin:hover{background:var(--rev);color:#562833}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:40px 80px;align-items:end;padding:72px 0 80px}
+.hero h1{margin:0 0 24px;font-size:clamp(40px,5.4vw,76px);line-height:1;text-wrap:balance}
+.hero p{margin:0;max-width:34em;font-size:20px;text-wrap:pretty}
+.buildings{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.buildings li{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:92px;border-top:1px solid var(--rule);font-size:15px}
+.filter{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:24px 0;border-top:3px solid var(--ink);position:sticky;top:0;background:var(--ground);z-index:2}
+.filter .lbl{font-weight:600;margin-right:8px}
+.filter button{min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:16px}
+.filter button[aria-pressed=true]{background:var(--k,var(--ink));border-color:var(--k,var(--ink));color:var(--kf,var(--ground))}
+.filter .count{margin-left:auto;font-weight:600}
+.month{padding:48px 0 40px}
+.month-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.month h2{margin:0;font-size:clamp(56px,16.5vw,232px);line-height:.86;letter-spacing:-.02em}
+.month-head p{margin:0 0 14px;font-weight:600}
+.rows{margin-top:32px;border-bottom:1px solid var(--rule)}
+.ev{display:grid;grid-template-columns:128px minmax(0,2.4fr) minmax(0,1.3fr) 120px 88px;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--rule)}
+.ev:hover{background:#5E0A0A}
+.ev .date{display:flex;align-items:baseline;gap:10px}
+.ev .date b{font-size:52px;line-height:1}
+.ev .date span{font-weight:600;font-size:15px}
+.ev h3{margin:0 0 4px;font-size:28px;font-weight:700;line-height:1.1}
+.ev p{margin:0;font-size:16px}
+.ev .time{color:#F0DFD6}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:4px;font-weight:700;font-size:14px}
+.rsvp{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px}
+footer{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;margin-top:40px;padding:36px 0 56px;border-top:3px solid var(--ink);font-size:15px}
+footer p{margin:0}
+@media (max-width:760px){.ev{grid-template-columns:76px minmax(0,1fr);gap:6px 16px;align-items:start}.ev>:nth-child(n+3){grid-column:2}.filter{position:static}}
+
+.ev h3 a{text-decoration:none}.ev h3 a:hover{text-decoration:underline;color:var(--ink)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;font-weight:600}
+.ed{padding:32px 0 64px}
+.ed-date{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px}
+.ed-date b{font-size:clamp(120px,24vw,340px);line-height:.8;letter-spacing:-.03em}
+.ed-date span{font-family:'Abril Fatface',Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,56px);line-height:1;padding-bottom:.1em}
+.ed h1{margin:48px 0 16px;font-size:clamp(40px,6vw,88px);line-height:1;text-wrap:balance}
+.ed .lede{margin:0;max-width:34em;font-size:21px;text-wrap:pretty}
+.ed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:40px 64px;margin-top:48px;align-items:start}
+.ed dl{margin:0;border-bottom:1px solid var(--rule)}
+.ed dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;min-height:64px;border-top:1px solid var(--rule)}
+.ed dt{font-weight:600;font-size:15px}.ed dd{margin:0;font-size:19px}
+.photo{display:flex;align-items:center;justify-content:center;min-height:320px;border:2px dashed var(--rule);font-weight:600;font-size:15px}
+.go{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.go button{min-height:56px;padding:0 32px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--ground);font-weight:700;font-size:18px}
+.go button:hover{background:var(--rev);border-color:var(--rev);color:#562833}
+.go button[aria-pressed=true]{background:transparent;color:var(--ink)}
+.more h2{margin:0;padding:24px 0;border-top:3px solid var(--ink);font-size:32px;line-height:1.1}
+
+/*restyle*/
+.ev h3,.ed h1,.more h2,.month h2,.hero h1{font-weight:400}
+.month h2{letter-spacing:0;line-height:.95}
+.ed-date b{letter-spacing:0;line-height:.85}
+nav a[aria-current]{border-bottom:0;color:var(--rev)}
+.buildings{border:0}
+.buildings li{border:0;padding:0 24px}
+.buildings li:nth-child(odd){background:#5E0808}
+.filter{border-top:0}
+.filter button{border:0;background:#6E1616}
+.filter button:hover{background:#7E2020}
+.filter button[aria-pressed=true]{background:var(--k,var(--ink))}
+.rows{border:0}
+.ev{border:0;padding:22px 24px}
+.ev:nth-child(odd){background:#5E0808}
+.ev:hover{background:#6E1616}
+.ev h3 a:hover{text-decoration:none;color:var(--rev)}
+.rsvp{justify-content:center;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--ground);text-decoration:none}
+.rsvp:hover{background:var(--rev);color:#562833}
+footer{border-top:0}
+.back{padding:0 20px;border-radius:999px;background:#6E1616;text-decoration:none}
+.ed dl{border:0}
+.ed dl div{border:0;padding:0 20px}
+.ed dl div:nth-child(odd){background:#5E0808}
+.photo{border:0;background:#5E0808}
+.go button{border:0}
+.go button[aria-pressed=true]{background:#6E1616;color:var(--ink)}
+.more h2{border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header>
+<a class="mark display" href="#top">The<br>Rounds.</a>
+<nav aria-label="Main">
+<a href="#calendar" aria-current="page">Calendar</a>
+<a href="#buildings">Buildings</a>
+<a href="#top">Amenities</a>
+<a href="#top">My RSVPs</a>
+<a class="signin" href="#top">Resident sign in</a>
+</nav>
+</header>
+<div id="view-cal">
+<section class="hero">
+<div>
+<h1 class="display">One calendar for Rev, Otto and Honcho.</h1>
+<p>The Rounds is the shared events calendar for all three Northgate communities. Live in one and you're on the list at the other two. Pick a building, pair two, or see everything at once.</p>
+</div>
+<ul class="buildings" id="buildings" aria-label="Participating communities">
+<li><img src="rev_light.png" alt="Rev" height="54"><span>315 College Main St</span></li>
+<li><img src="otto_light.png" alt="Otto" height="44"><span>401 First St</span></li>
+<li><img src="honcho_light.png" alt="Honcho" height="24"><span>250 Church Ave</span></li>
+</ul>
+</section>
+<section class="filter" id="calendar" aria-label="Filter events by building">
+<span class="lbl">Show events at</span>
+<button type="button" data-f="all">All three</button>
+<button type="button" data-f="rev" style="--k:var(--rev);--kf:#562833">Rev</button>
+<button type="button" data-f="otto" style="--k:var(--otto);--kf:#000">Otto</button>
+<button type="button" data-f="honcho" style="--k:var(--honcho);--kf:#2E1110">Honcho</button>
+<span class="count" id="count" aria-live="polite"></span>
+</section>
+<main id="months"></main>
+</div>
+<div id="view-event" hidden></div>
+<footer>
+<p>The Rounds is open to current residents of Rev, Otto and Honcho.</p>
+<p>A Parallel Community</p>
+</footer>
+</div>
+<script>
+var EVENTS = [
+  { id: 'trivia-night', m: 0, day: 19, wd: 'Thu', time: '7:00 PM', title: 'Trivia Night', short: 'Trivia Night', place: 'Community Lounge', p: 'otto', cat: 'Social', desc: 'Teams of up to six, five rounds, and bragging rights across all three buildings. Come solo and we will find you a table.' },
+  { id: 'dinner-apps', m: 0, day: 20, wd: 'Fri', time: '6:00 PM', title: 'Progressive Dinner: Apps', short: 'Dinner: Apps', place: 'SkyDeck', p: 'rev', cat: 'Food', desc: 'Stop one of three. Small plates by the fire pit on the 19th floor, then everyone walks to Otto for mains.' },
+  { id: 'dinner-mains', m: 0, day: 20, wd: 'Fri', time: '7:00 PM', title: 'Progressive Dinner: Mains', short: 'Dinner: Mains', place: 'Clubhouse Cafe', p: 'otto', cat: 'Food', desc: 'Stop two of three. The main course is served at Otto before the group heads to Honcho for dessert.' },
+  { id: 'dinner-dessert', m: 0, day: 20, wd: 'Fri', time: '8:00 PM', title: 'Progressive Dinner: Dessert', short: 'Dinner: Dessert', place: 'Pool Deck', p: 'honcho', cat: 'Food', desc: 'Stop three of three. Dessert and coffee on the pool deck to close out the night.' },
+  { id: 'game-day-tailgate', m: 0, day: 21, wd: 'Sat', time: '10:00 AM', title: 'Game Day Tailgate', short: 'Tailgate', place: 'Pool Deck', p: 'honcho', cat: 'Game Day', desc: 'Breakfast tacos, yard games and the pregame show on the big screen before everyone walks to the stadium.' },
+  { id: 'recovery-brunch', m: 0, day: 22, wd: 'Sun', time: '11:00 AM', title: 'Recovery Brunch', short: 'Recovery Brunch', place: 'Clubhouse Cafe', p: 'otto', cat: 'Food', desc: 'A slow Sunday spread with coffee on us. No sign-up needed, but an RSVP helps us order enough.' },
+  { id: 'sunset-yoga', m: 0, day: 23, wd: 'Mon', time: '6:00 PM', title: 'Sunset Yoga', short: 'Sunset Yoga', place: 'SkyDeck', p: 'rev', cat: 'Fitness', desc: 'An all-levels flow timed to the sunset. Mats are provided for the first twenty people.' },
+  { id: 'friendsgiving-potluck', m: 0, day: 24, wd: 'Tue', time: '6:00 PM', title: 'Friendsgiving Potluck', short: 'Friendsgiving', place: 'Community Lounge', p: 'honcho', cat: 'Food', desc: 'We bring the turkey, you bring a side. One last dinner together before everyone heads home for the break.' },
+  { id: 'leftovers-watch-party', m: 0, day: 27, wd: 'Fri', time: '2:00 PM', title: 'Leftovers Watch Party', short: 'Watch Party', place: 'Pool Deck', p: 'otto', cat: 'Game Day', desc: 'For everyone staying in town over the break. Bring your leftovers and watch the game on the big screen.' },
+  { id: 'welcome-back-waffles', m: 0, day: 29, wd: 'Sun', time: '10:00 AM', title: 'Welcome Back Waffles', short: 'Waffles', place: 'Clubroom', p: 'rev', cat: 'Food', desc: 'A waffle bar to ease back in after the break. Toppings are out until they are gone.' },
+  { id: 'study-hall-kickoff', m: 0, day: 30, wd: 'Mon', time: '8:00 PM', title: 'Study Hall Kickoff', short: 'Study Hall', place: 'Genius Lounge', p: 'otto', cat: 'Study', desc: 'Quiet tables, free coffee and snacks to start the run-up to finals. Stay for an hour or the whole night.' },
+  { id: 'vinyl-night', m: 0, day: 30, wd: 'Mon', time: '8:00 PM', title: 'Vinyl Night', short: 'Vinyl Night', place: 'Community Lounge', p: 'honcho', cat: 'Social', desc: 'Bring a record or pick from the crate. Low lights, good speakers and no playlist.' },
+  { id: 'wreath-workshop', m: 1, day: 2, wd: 'Wed', time: '7:00 PM', title: 'Wreath Workshop', place: 'Community Lounge', p: 'otto', cat: 'Social', desc: 'Make a wreath for your door. Greenery, wire and ribbon are all supplied.' },
+  { id: 'rooftop-movie-night', m: 1, day: 3, wd: 'Thu', time: '8:00 PM', title: 'Rooftop Movie Night', place: 'Sundeck', p: 'rev', cat: 'Social', desc: 'A holiday movie under the sky with blankets and popcorn. Residents vote on the pick the week before.' },
+  { id: 'holiday-pop-up-market', m: 1, day: 5, wd: 'Sat', time: '2:00 PM', title: 'Holiday Pop-Up Market', place: 'Pool Deck', p: 'honcho', cat: 'Social', desc: 'Student makers and local vendors set up for the afternoon. A good place to finish your gift list.' },
+  { id: 'midnight-pancakes', m: 1, day: 7, wd: 'Mon', time: '11:00 PM', title: 'Midnight Pancakes', place: 'Clubroom', p: 'rev', cat: 'Food', desc: 'A finals week study break. Pancakes come off the griddle from 11 until the batter runs out.' },
+  { id: 'puppy-study-break', m: 1, day: 9, wd: 'Wed', time: '3:00 PM', title: 'Puppy Study Break', place: 'Pool Deck', p: 'otto', cat: 'Study', desc: 'Adoptable dogs visit for an hour in the courtyard. Close the laptop and come say hi.' },
+  { id: 'semester-send-off', m: 1, day: 11, wd: 'Fri', time: '8:00 PM', title: 'Semester Send-Off', place: 'Community Lounge', p: 'honcho', cat: 'Social', desc: 'Finals are done. One last night with all three buildings before winter break.' }
+];
+var NAMES = { rev: 'Rev', otto: 'Otto', honcho: 'Honcho' };
+var ADDR = { rev: '315 College Main St', otto: '401 First St', honcho: '250 Church Ave' };
+var WDFULL = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+var MONAME = ['November', 'December'];
+var going = {};
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function findEvent(id) { for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === id) return EVENTS[i]; return null; }
+function others(e, n) { return EVENTS.filter(function (x) { return x.p === e.p && x.id !== e.id; }).slice(0, n); }
+
+var CHIP = { rev: ['#F3B244', '#562833'], otto: ['#E9E8DA', '#000'], honcho: ['#889AAB', '#2E1110'] };
+var sel = { rev: true, otto: true, honcho: true };
+function isAll() { return sel.rev && sel.otto && sel.honcho; }
+function chip(p) { return '<span class="chip" style="background:' + CHIP[p][0] + ';color:' + CHIP[p][1] + '">' + NAMES[p] + '</span>'; }
+function row(e) {
+  return '<article class="ev"><div class="date"><b class="display">' + e.day + '</b><span>' + e.wd + '</span></div>' +
+    '<div><h3 class="display"><a href="#' + e.id + '">' + esc(e.title) + '</a></h3><p class="time">' + e.time + '</p></div>' +
+    '<p>' + esc(e.place) + ' at ' + NAMES[e.p] + '</p><div>' + chip(e.p) + '</div>' +
+    '<a class="rsvp" href="#' + e.id + '">' + (going[e.id] ? 'Going' : 'RSVP') + '</a></article>';
+}
+function toggle(id) {
+  if (id === 'all') sel = { rev: true, otto: true, honcho: true };
+  else if (isAll()) { sel = { rev: false, otto: false, honcho: false }; sel[id] = true; }
+  else { sel[id] = !sel[id]; if (!sel.rev && !sel.otto && !sel.honcho) sel = { rev: true, otto: true, honcho: true }; }
+  render();
+}
+function render() {
+  var all = isAll();
+  document.querySelectorAll('.filter button').forEach(function (b) {
+    var f = b.dataset.f;
+    b.setAttribute('aria-pressed', f === 'all' ? all : (!all && sel[f]));
+  });
+  var shown = EVENTS.filter(function (e) { return sel[e.p]; });
+  document.getElementById('count').textContent = shown.length + (shown.length === 1 ? ' event' : ' events') + ' coming up';
+  var html = '';
+  MONAME.forEach(function (name, m) {
+    var list = shown.filter(function (e) { return e.m === m; });
+    if (!list.length) return;
+    html += '<section class="month"><div class="month-head"><h2 class="display">' + name + '</h2><p>' + list.length + (list.length === 1 ? ' event' : ' events') + ' in 2026</p></div><div class="rows">' + list.map(row).join('') + '</div></section>';
+  });
+  document.getElementById('months').innerHTML = html;
+}
+function renderEvent(e) {
+  var more = others(e, 3);
+  document.getElementById('view-event').innerHTML =
+    '<a class="back" href="#calendar">Back to all events</a>' +
+    '<section class="ed"><div class="ed-date"><b class="display">' + e.day + '</b><span>' + WDFULL[e.wd] + '<br>' + MONAME[e.m] + '</span></div>' +
+    '<h1 class="display">' + esc(e.title) + '</h1><p class="lede">' + esc(e.desc) + '</p>' +
+    '<div class="ed-grid"><div><dl>' +
+    '<div><dt>When</dt><dd>' + WDFULL[e.wd] + ', ' + MONAME[e.m] + ' ' + e.day + ' at ' + e.time + '</dd></div>' +
+    '<div><dt>Where</dt><dd>' + esc(e.place) + '</dd></div>' +
+    '<div><dt>Building</dt><dd>' + chip(e.p) + '</dd></div>' +
+    '<div><dt>Address</dt><dd>' + ADDR[e.p] + ', College Station</dd></div>' +
+    '<div><dt>Open to</dt><dd>Residents of Rev, Otto and Honcho</dd></div></dl>' +
+    '<div class="go"><button type="button" id="go" aria-pressed="' + !!going[e.id] + '">' + (going[e.id] ? 'You\'re on the list' : 'RSVP for this event') + '</button><span aria-live="polite">' + (going[e.id] ? 'Tap again to cancel.' : '') + '</span></div></div>' +
+    '<div class="photo">[EVENT PHOTO]</div></div></section>' +
+    (more.length ? '<section class="more"><h2 class="display">More at ' + NAMES[e.p] + '</h2><div class="rows">' + more.map(row).join('') + '</div></section>' : '');
+  document.getElementById('go').addEventListener('click', function () { going[e.id] = !going[e.id]; renderEvent(e); });
+}
+function route() {
+  var e = findEvent(location.hash.slice(1));
+  document.getElementById('view-cal').hidden = !!e;
+  document.getElementById('view-event').hidden = !e;
+  if (e) { renderEvent(e); window.scrollTo(0, 0); } else { render(); }
+}
+document.querySelectorAll('.filter button').forEach(function (b) { b.addEventListener('click', function () { toggle(b.dataset.f); }); });
+window.addEventListener('hashchange', route);
+route();
+
+</script>
+</body>
+</html>

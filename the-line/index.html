@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rounds · C · The Line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<style>
+:root{--ground:#FBF6EF;--ink:#1B1110;--tint:#F1E6D4;--rev:#DA502C;--otto:#5F6441;--honcho:#889AAB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.45 'DIN Pro','DINPro','DIN Alternate','Barlow',Arial,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(20px,5vw,70px)}
+a{color:var(--ink)}a:hover{color:#8A2C12}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.cond{font-family:'National 2 Compressed','National 2 Condensed','Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase}
+.mono{font-family:'DIN Pro','DINPro','DIN Alternate','Barlow',Arial,sans-serif;font-size:15px}
+header{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:3px solid var(--ink)}
+.mark{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-size:34px;line-height:1;letter-spacing:.02em}
+header div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+header a.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+header a.solid{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:var(--ground);text-decoration:none;font-weight:600}
+header a.solid:hover{background:#8A2C12}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:40px 72px;align-items:end;padding:64px 0 56px}
+.intro h1{font-size:clamp(44px,5.8vw,84px);line-height:.95;text-wrap:balance;margin-bottom:20px}
+.intro p{max-width:33em;font-size:20px;text-wrap:pretty}
+.toggles{border-bottom:1px solid var(--ink)}
+.toggles button{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:0 4px;border:0;border-top:1px solid var(--ink);background:transparent;text-align:left}
+.toggles button:hover{background:var(--tint)}
+.bullet{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--c);background:var(--c);color:var(--f);font-family:'National 2 Compressed','National 2 Condensed','Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:24px}
+.bullet.sm{width:30px;height:30px;border:0;font-size:19px}
+.toggles button[aria-pressed=false] .bullet{background:transparent;color:var(--ink)}
+.toggles .nm{flex:1 1 auto;font-size:28px}
+.toggles .st{flex:0 0 76px;font-weight:600;font-size:15px;text-align:right}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding:18px 0;border-top:3px solid var(--ink)}
+.sec-head h2{font-size:36px;line-height:1}
+.scroll{overflow-x:auto;padding-bottom:56px}
+.map{min-width:1120px}
+.row{display:grid;grid-template-columns:150px repeat(12,minmax(0,1fr))}
+.day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px;text-align:center}
+.day .mono{font-size:13px}
+.day b{font-size:32px;line-height:1}
+.day small{min-height:18px;font-weight:600;font-size:13px}
+.tint{background:var(--tint)}
+.lbl,.cell{position:relative;min-height:136px}
+.lbl::before,.cell::before{content:"";position:absolute;left:0;right:0;top:37px;height:6px;background:var(--c)}
+.lbl::before{left:20px}
+.lbl .bullet{position:absolute;left:0;top:20px}
+.lbl .nm{position:absolute;left:0;top:74px;font-size:26px;line-height:1}
+.cell{padding:66px 5px 14px;text-align:center}
+.cell.stop::after{content:"";position:absolute;left:50%;top:27px;width:26px;height:26px;margin-left:-13px;border-radius:50%;border:5px solid var(--ink);background:var(--ground)}
+.cell .mono{display:block;font-size:13px}
+.cell strong{display:block;font-family:'National 2 Compressed','National 2 Condensed','Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:19px;line-height:1.08}
+.deps{border-bottom:1px solid var(--ink);margin-bottom:56px}
+.dep{display:grid;grid-template-columns:118px 92px 36px minmax(0,2fr) minmax(0,1.5fr) 72px;gap:20px;align-items:center;min-height:64px;border-top:1px solid var(--ink)}
+.dep:hover{background:var(--tint)}
+.dep h3{font-family:'National 2 Compressed','National 2 Condensed','Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:26px;line-height:1.1}
+.dep .pl{font-size:16px}
+.dep a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding:28px 0 56px;border-top:3px solid var(--ink);font-size:15px}
+footer div{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}
+@media (max-width:760px){.dep{grid-template-columns:auto auto 1fr;gap:6px 14px;padding:14px 0}.dep h3,.dep .pl,.dep a{grid-column:1 / -1}}
+
+.cell a{color:inherit;text-decoration:none}.cell a:hover strong{text-decoration:underline}
+.dep h3 a{text-decoration:none}.dep h3 a:hover{text-decoration:underline;color:var(--ink)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:20px}
+.st-head{display:flex;align-items:center;gap:16px;padding:28px 0 0}
+.st-head .cond{font-size:28px}
+.station h1{font-size:clamp(48px,7vw,104px);line-height:.92;margin:16px 0 20px;text-wrap:balance}
+.station .lede{max-width:34em;font-size:21px;text-wrap:pretty}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:40px 64px;align-items:start;padding:44px 0 56px}
+.board{border-bottom:1px solid var(--ink)}
+.board div{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;min-height:60px;border-top:1px solid var(--ink)}
+.board dt{font-family:'DIN Pro','DINPro','DIN Alternate','Barlow',Arial,sans-serif;font-size:14px}
+.board dd{margin:0;font-family:'National 2 Compressed','National 2 Condensed','Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:26px;line-height:1.1}
+dl.board{margin:0}
+.station .solid{display:inline-flex;align-items:center;min-height:54px;margin-top:28px;padding:0 30px;border:2px solid var(--ink);background:var(--ink);color:var(--ground);font-weight:600;font-size:18px}
+.station .solid:hover{background:#8A2C12;border-color:#8A2C12}
+.station .solid[aria-pressed=true]{background:transparent;color:var(--ink)}
+.photo{display:flex;align-items:center;justify-content:center;min-height:320px;border:2px dashed var(--ink);font-family:'DIN Pro','DINPro','DIN Alternate','Barlow',Arial,sans-serif;font-size:14px}
+.strip{display:flex;min-width:640px;padding:8px 0 48px}
+.strip a{position:relative;flex:1 1 0;padding:46px 6px 0;text-align:center;text-decoration:none}
+.strip a::before{content:"";position:absolute;left:0;right:0;top:17px;height:6px;background:var(--c)}
+.strip a::after{content:"";position:absolute;left:50%;top:7px;width:26px;height:26px;margin-left:-13px;border-radius:50%;border:5px solid var(--ink);background:var(--ground)}
+.strip a[aria-current]::after{background:var(--ink);width:34px;height:34px;top:3px;margin-left:-17px}
+.strip a:hover strong{text-decoration:underline}
+.strip .mono{display:block;font-size:13px}
+.strip strong{display:block;font-family:'National 2 Compressed','National 2 Condensed','Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:20px;line-height:1.1}
+
+/*restyle*/
+.mono{font-weight:500;letter-spacing:.04em}
+header{border-bottom:0}
+header a.link{text-decoration:none}
+.toggles{border:0;display:grid;gap:6px}
+.toggles button{border-top:0;padding:0 16px;background:var(--tint)}
+.toggles button:hover{background:#E7D9C2}
+.toggles button[aria-pressed=false]{background:transparent}
+.toggles button[aria-pressed=false] .bullet{background:#D9CDBC;border-color:#D9CDBC}
+.sec-head{border-top:0;padding:14px 18px;background:var(--ink);color:var(--ground)}
+.deps{border:0}
+.dep{border-top:0;padding-left:18px;padding-right:18px}
+.dep:nth-child(even){background:var(--tint)}
+.dep:hover{background:#E7D9C2}
+.dep>a{justify-content:center;padding:0 16px;background:var(--ink);color:var(--ground);text-decoration:none}
+.dep>a:hover{background:#8A2C12;color:var(--ground)}
+@media (min-width:761px){.dep{grid-template-columns:118px 92px 36px minmax(0,2fr) minmax(0,1.5fr) 88px}}
+@media (max-width:760px){.dep>a{justify-self:start}}
+footer{border-top:0}
+.lbl::before,.cell::before{top:35px;height:10px}
+.cell.stop::after{top:25px;width:30px;height:30px;margin-left:-15px;border-width:6px}
+.back{padding:0 18px;background:var(--tint);text-decoration:none}
+dl.board{border:0}
+.board div{border-top:0;padding:0 18px}
+.board div:nth-child(odd){background:var(--tint)}
+.photo{border:0;background:var(--tint)}
+.station .solid{border:0}
+.station .solid[aria-pressed=true]{background:var(--tint);color:var(--ink)}
+.strip a::before{top:15px;height:10px}
+.strip a::after{top:5px;width:30px;height:30px;margin-left:-15px;border-width:6px}
+.strip a[aria-current]::after{top:1px;width:38px;height:38px;margin-left:-19px}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header>
+<a class="mark cond" href="#top"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="#1B1110" stroke-width="5"/><circle cx="24" cy="8" r="6.5" fill="#DA502C"/><circle cx="37.9" cy="32" r="6.5" fill="#5F6441"/><circle cx="10.1" cy="32" r="6.5" fill="#889AAB"/></svg>The Rounds</a>
+<div><span class="mono">WED 18 NOV 2026</span><a class="link" href="#top">My RSVPs</a><a class="solid" href="#top">Resident sign in</a></div>
+</header>
+<div id="view-cal">
+<section class="intro">
+<div>
+<h1 class="cond">Rev, Otto and Honcho run on one schedule.</h1>
+<p>Each building is a line and each event is a stop. Residents of any one ride all three, so check the map, pick a stop and walk over.</p>
+</div>
+<div class="toggles" id="toggles" role="group" aria-label="Show or hide a building's line"></div>
+</section>
+<section aria-label="Twelve day line map">
+<div class="sec-head"><h2 class="cond">The next twelve days</h2><span class="mono">THU 19 NOV to MON 30 NOV</span></div>
+<div class="scroll" tabindex="0"><div class="map" id="map"></div></div>
+</section>
+<section aria-label="Upcoming events list" id="stops">
+<div class="sec-head"><h2 class="cond">Next stops</h2><span class="mono" id="count" aria-live="polite"></span></div>
+<div class="deps" id="deps"></div>
+</section>
+</div>
+<div id="view-event" hidden></div>
+<footer>
+<div><img src="rev_maroon.png" alt="Rev" height="40"><img src="otto_dark.png" alt="Otto" height="30"><img src="honcho_dark.png" alt="Honcho" height="17"></div>
+<p>Open to current residents of all three.</p>
+<p class="mono">A Parallel Community</p>
+</footer>
+</div>
+<script>
+var EVENTS = [
+  { id: 'trivia-night', m: 0, day: 19, wd: 'Thu', time: '7:00 PM', title: 'Trivia Night', short: 'Trivia Night', place: 'Community Lounge', p: 'otto', cat: 'Social', desc: 'Teams of up to six, five rounds, and bragging rights across all three buildings. Come solo and we will find you a table.' },
+  { id: 'dinner-apps', m: 0, day: 20, wd: 'Fri', time: '6:00 PM', title: 'Progressive Dinner: Apps', short: 'Dinner: Apps', place: 'SkyDeck', p: 'rev', cat: 'Food', desc: 'Stop one of three. Small plates by the fire pit on the 19th floor, then everyone walks to Otto for mains.' },
+  { id: 'dinner-mains', m: 0, day: 20, wd: 'Fri', time: '7:00 PM', title: 'Progressive Dinner: Mains', short: 'Dinner: Mains', place: 'Clubhouse Cafe', p: 'otto', cat: 'Food', desc: 'Stop two of three. The main course is served at Otto before the group heads to Honcho for dessert.' },
+  { id: 'dinner-dessert', m: 0, day: 20, wd: 'Fri', time: '8:00 PM', title: 'Progressive Dinner: Dessert', short: 'Dinner: Dessert', place: 'Pool Deck', p: 'honcho', cat: 'Food', desc: 'Stop three of three. Dessert and coffee on the pool deck to close out the night.' },
+  { id: 'game-day-tailgate', m: 0, day: 21, wd: 'Sat', time: '10:00 AM', title: 'Game Day Tailgate', short: 'Tailgate', place: 'Pool Deck', p: 'honcho', cat: 'Game Day', desc: 'Breakfast tacos, yard games and the pregame show on the big screen before everyone walks to the stadium.' },
+  { id: 'recovery-brunch', m: 0, day: 22, wd: 'Sun', time: '11:00 AM', title: 'Recovery Brunch', short: 'Recovery Brunch', place: 'Clubhouse Cafe', p: 'otto', cat: 'Food', desc: 'A slow Sunday spread with coffee on us. No sign-up needed, but an RSVP helps us order enough.' },
+  { id: 'sunset-yoga', m: 0, day: 23, wd: 'Mon', time: '6:00 PM', title: 'Sunset Yoga', short: 'Sunset Yoga', place: 'SkyDeck', p: 'rev', cat: 'Fitness', desc: 'An all-levels flow timed to the sunset. Mats are provided for the first twenty people.' },
+  { id: 'friendsgiving-potluck', m: 0, day: 24, wd: 'Tue', time: '6:00 PM', title: 'Friendsgiving Potluck', short: 'Friendsgiving', place: 'Community Lounge', p: 'honcho', cat: 'Food', desc: 'We bring the turkey, you bring a side. One last dinner together before everyone heads home for the break.' },
+  { id: 'leftovers-watch-party', m: 0, day: 27, wd: 'Fri', time: '2:00 PM', title: 'Leftovers Watch Party', short: 'Watch Party', place: 'Pool Deck', p: 'otto', cat: 'Game Day', desc: 'For everyone staying in town over the break. Bring your leftovers and watch the game on the big screen.' },
+  { id: 'welcome-back-waffles', m: 0, day: 29, wd: 'Sun', time: '10:00 AM', title: 'Welcome Back Waffles', short: 'Waffles', place: 'Clubroom', p: 'rev', cat: 'Food', desc: 'A waffle bar to ease back in after the break. Toppings are out until they are gone.' },
+  { id: 'study-hall-kickoff', m: 0, day: 30, wd: 'Mon', time: '8:00 PM', title: 'Study Hall Kickoff', short: 'Study Hall', place: 'Genius Lounge', p: 'otto', cat: 'Study', desc: 'Quiet tables, free coffee and snacks to start the run-up to finals. Stay for an hour or the whole night.' },
+  { id: 'vinyl-night', m: 0, day: 30, wd: 'Mon', time: '8:00 PM', title: 'Vinyl Night', short: 'Vinyl Night', place: 'Community Lounge', p: 'honcho', cat: 'Social', desc: 'Bring a record or pick from the crate. Low lights, good speakers and no playlist.' },
+  { id: 'wreath-workshop', m: 1, day: 2, wd: 'Wed', time: '7:00 PM', title: 'Wreath Workshop', place: 'Community Lounge', p: 'otto', cat: 'Social', desc: 'Make a wreath for your door. Greenery, wire and ribbon are all supplied.' },
+  { id: 'rooftop-movie-night', m: 1, day: 3, wd: 'Thu', time: '8:00 PM', title: 'Rooftop Movie Night', place: 'Sundeck', p: 'rev', cat: 'Social', desc: 'A holiday movie under the sky with blankets and popcorn. Residents vote on the pick the week before.' },
+  { id: 'holiday-pop-up-market', m: 1, day: 5, wd: 'Sat', time: '2:00 PM', title: 'Holiday Pop-Up Market', place: 'Pool Deck', p: 'honcho', cat: 'Social', desc: 'Student makers and local vendors set up for the afternoon. A good place to finish your gift list.' },
+  { id: 'midnight-pancakes', m: 1, day: 7, wd: 'Mon', time: '11:00 PM', title: 'Midnight Pancakes', place: 'Clubroom', p: 'rev', cat: 'Food', desc: 'A finals week study break. Pancakes come off the griddle from 11 until the batter runs out.' },
+  { id: 'puppy-study-break', m: 1, day: 9, wd: 'Wed', time: '3:00 PM', title: 'Puppy Study Break', place: 'Pool Deck', p: 'otto', cat: 'Study', desc: 'Adoptable dogs visit for an hour in the courtyard. Close the laptop and come say hi.' },
+  { id: 'semester-send-off', m: 1, day: 11, wd: 'Fri', time: '8:00 PM', title: 'Semester Send-Off', place: 'Community Lounge', p: 'honcho', cat: 'Social', desc: 'Finals are done. One last night with all three buildings before winter break.' }
+];
+var NAMES = { rev: 'Rev', otto: 'Otto', honcho: 'Honcho' };
+var ADDR = { rev: '315 College Main St', otto: '401 First St', honcho: '250 Church Ave' };
+var WDFULL = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+var MONAME = ['November', 'December'];
+var going = {};
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function findEvent(id) { for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === id) return EVENTS[i]; return null; }
+function others(e, n) { return EVENTS.filter(function (x) { return x.p === e.p && x.id !== e.id; }).slice(0, n); }
+
+var KEY = { rev: ['R', '#DA502C', '#FBF6EF'], otto: ['O', '#5F6441', '#FBF6EF'], honcho: ['H', '#889AAB', '#1B1110'] };
+var IDS = ['rev', 'otto', 'honcho'];
+var WDS = ['THU', 'FRI', 'SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN', 'MON'];
+var MOS = ['NOV', 'DEC'];
+var DATA = EVENTS.filter(function (e) { return e.m === 0; });
+var sel = { rev: true, otto: true, honcho: true };
+function cvars(id) { return 'style="--c:' + KEY[id][1] + ';--f:' + KEY[id][2] + '"'; }
+function render() {
+  document.getElementById('toggles').innerHTML = IDS.map(function (id) {
+    var n = DATA.filter(function (e) { return e.p === id; }).length;
+    return '<button type="button" data-f="' + id + '" aria-pressed="' + sel[id] + '" ' + cvars(id) + '><span class="bullet" aria-hidden="true">' + KEY[id][0] + '</span><span class="nm cond">' + NAMES[id] + ' line</span><span class="mono">' + n + ' stops</span><span class="st">' + (sel[id] ? 'Showing' : 'Hidden') + '</span></button>';
+  }).join('');
+  var map = '<div class="row"><div></div>' + WDS.map(function (wd, i) {
+    var n = 19 + i;
+    return '<div class="day' + (n === 20 ? ' tint' : '') + '"><span class="mono">' + wd + '</span><b class="cond">' + n + '</b><small>' + (n === 20 ? 'All three' : n === 26 ? 'Thanksgiving' : '') + '</small></div>';
+  }).join('') + '</div>';
+  IDS.forEach(function (id) {
+    if (!sel[id]) return;
+    map += '<div class="row" ' + cvars(id) + '><div class="lbl"><span class="bullet" aria-hidden="true">' + KEY[id][0] + '</span><span class="nm cond">' + NAMES[id] + '</span></div>';
+    for (var n = 19; n <= 30; n++) {
+      var hit = null;
+      DATA.forEach(function (e) { if (e.p === id && e.day === n) hit = e; });
+      map += '<div class="cell' + (hit ? ' stop' : '') + (n === 20 ? ' tint' : '') + '">' + (hit ? '<a href="#' + hit.id + '"><span class="mono">' + hit.time + '</span><strong>' + esc(hit.short) + '</strong></a>' : '') + '</div>';
+    }
+    map += '</div>';
+  });
+  document.getElementById('map').innerHTML = map;
+  var rows = DATA.filter(function (e) { return sel[e.p]; });
+  document.getElementById('count').textContent = rows.length + (rows.length === 1 ? ' STOP' : ' STOPS') + ' THROUGH 30 NOV';
+  document.getElementById('deps').innerHTML = rows.map(function (e) {
+    return '<article class="dep"><span class="mono">' + WDS[e.day - 19] + ' ' + e.day + ' NOV</span><span class="mono">' + e.time + '</span><span class="bullet sm" aria-hidden="true" ' + cvars(e.p) + '>' + KEY[e.p][0] + '</span><h3><a href="#' + e.id + '">' + esc(e.title) + '</a></h3><span class="pl">' + esc(e.place) + ' at ' + NAMES[e.p] + '</span><a href="#' + e.id + '">' + (going[e.id] ? 'Going' : 'RSVP') + '</a></article>';
+  }).join('');
+}
+function renderEvent(e) {
+  var line = EVENTS.filter(function (x) { return x.p === e.p; });
+  document.getElementById('view-event').innerHTML =
+    '<a class="back mono" href="#top">BACK TO THE MAP</a>' +
+    '<section class="station" ' + cvars(e.p) + '><div class="st-head"><span class="bullet" aria-hidden="true">' + KEY[e.p][0] + '</span><span class="cond">' + NAMES[e.p] + ' line</span></div>' +
+    '<h1 class="cond">' + esc(e.title) + '</h1><p class="lede">' + esc(e.desc) + '</p>' +
+    '<div class="st-grid"><div><dl class="board">' +
+    '<div><dt>DAY</dt><dd>' + WDFULL[e.wd] + ', ' + MONAME[e.m] + ' ' + e.day + '</dd></div>' +
+    '<div><dt>TIME</dt><dd>' + e.time + '</dd></div>' +
+    '<div><dt>STOP</dt><dd>' + esc(e.place) + ' at ' + NAMES[e.p] + '</dd></div>' +
+    '<div><dt>ADDRESS</dt><dd>' + ADDR[e.p] + '</dd></div>' +
+    '<div><dt>OPEN TO</dt><dd>Residents of all three</dd></div></dl>' +
+    '<button type="button" class="solid" id="go" aria-pressed="' + !!going[e.id] + '">' + (going[e.id] ? 'You\'re on the list. Tap to cancel' : 'RSVP for this stop') + '</button></div>' +
+    '<div class="photo">[EVENT PHOTO]</div></div>' +
+    '<div class="sec-head"><h2 class="cond">Every stop on the ' + NAMES[e.p] + ' line</h2><span class="mono">' + line.length + ' STOPS THROUGH 11 DEC</span></div>' +
+    '<div class="scroll"><nav class="strip" aria-label="Stops on this line">' + line.map(function (x) {
+      return '<a href="#' + x.id + '"' + (x.id === e.id ? ' aria-current="page"' : '') + '><span class="mono">' + x.wd.toUpperCase() + ' ' + x.day + ' ' + MOS[x.m] + '</span><strong>' + esc(x.short || x.title) + '</strong></a>';
+    }).join('') + '</nav></div></section>';
+  document.getElementById('go').addEventListener('click', function () { going[e.id] = !going[e.id]; renderEvent(e); });
+}
+function route() {
+  var e = findEvent(location.hash.slice(1));
+  document.getElementById('view-cal').hidden = !!e;
+  document.getElementById('view-event').hidden = !e;
+  if (e) { renderEvent(e); window.scrollTo(0, 0); } else { render(); }
+}
+document.getElementById('toggles').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  sel[b.dataset.f] = !sel[b.dataset.f];
+  if (!sel.rev && !sel.otto && !sel.honcho) sel = { rev: true, otto: true, honcho: true };
+  render();
+});
+window.addEventListener('hashchange', route);
+route();
+
+</script>
+</body>
+</html>
