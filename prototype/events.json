@@ -1,0 +1,332 @@
+[
+ {
+  "id": 101,
+  "slug": "trivia-night",
+  "title": {
+   "rendered": "Trivia Night"
+  },
+  "content": {
+   "rendered": "<p>Teams of up to six, five rounds, and bragging rights across all three buildings. Come solo and we will find you a table.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-03",
+   "start_time": "19:00",
+   "building": "otto",
+   "space": "Community Lounge",
+   "category": "Social",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 102,
+  "slug": "progressive-dinner-apps",
+  "title": {
+   "rendered": "Progressive Dinner: Apps"
+  },
+  "content": {
+   "rendered": "<p>Stop one of three. Small plates by the fire pit on the 19th floor, then everyone walks to Otto for mains.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-04",
+   "start_time": "18:00",
+   "building": "rev",
+   "space": "SkyDeck",
+   "category": "Food",
+   "partiful_url": "https://partiful.com/",
+   "featured": true
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 103,
+  "slug": "progressive-dinner-mains",
+  "title": {
+   "rendered": "Progressive Dinner: Mains"
+  },
+  "content": {
+   "rendered": "<p>Stop two of three. The main course is served at Otto before the group heads to Honcho for dessert.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-04",
+   "start_time": "19:00",
+   "building": "otto",
+   "space": "Clubhouse Cafe",
+   "category": "Food",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 104,
+  "slug": "progressive-dinner-dessert",
+  "title": {
+   "rendered": "Progressive Dinner: Dessert"
+  },
+  "content": {
+   "rendered": "<p>Stop three of three. Dessert and coffee on the pool deck to close out the night.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-04",
+   "start_time": "20:00",
+   "building": "honcho",
+   "space": "Pool Deck",
+   "category": "Food",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 105,
+  "slug": "holiday-pop-up-market",
+  "title": {
+   "rendered": "Holiday Pop-Up Market"
+  },
+  "content": {
+   "rendered": "<p>Student makers and local vendors set up for the afternoon. A good place to finish your gift list.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-05",
+   "start_time": "14:00",
+   "building": "honcho",
+   "space": "Pool Deck",
+   "category": "Social",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 106,
+  "slug": "recovery-brunch",
+  "title": {
+   "rendered": "Recovery Brunch"
+  },
+  "content": {
+   "rendered": "<p>A slow Sunday spread with coffee on us. An RSVP helps us order enough.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-06",
+   "start_time": "11:00",
+   "building": "otto",
+   "space": "Clubhouse Cafe",
+   "category": "Food",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 107,
+  "slug": "sunset-yoga",
+  "title": {
+   "rendered": "Sunset Yoga"
+  },
+  "content": {
+   "rendered": "<p>An all-levels flow timed to the sunset. Mats are provided for the first twenty people.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-07",
+   "start_time": "17:30",
+   "building": "rev",
+   "space": "SkyDeck",
+   "category": "Fitness",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 108,
+  "slug": "study-hall-kickoff",
+  "title": {
+   "rendered": "Study Hall Kickoff"
+  },
+  "content": {
+   "rendered": "<p>Quiet tables, free coffee and snacks to start finals week. Stay for an hour or the whole night.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-08",
+   "start_time": "20:00",
+   "building": "otto",
+   "space": "Genius Lounge",
+   "category": "Study",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 109,
+  "slug": "puppy-study-break",
+  "title": {
+   "rendered": "Puppy Study Break"
+  },
+  "content": {
+   "rendered": "<p>Adoptable dogs visit for an hour in the courtyard. Close the laptop and come say hi.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-09",
+   "start_time": "15:00",
+   "building": "otto",
+   "space": "Pool Deck",
+   "category": "Study",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 110,
+  "slug": "midnight-pancakes",
+  "title": {
+   "rendered": "Midnight Pancakes"
+  },
+  "content": {
+   "rendered": "<p>A finals week study break. Pancakes come off the griddle from 11 until the batter runs out.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-10",
+   "start_time": "23:00",
+   "building": "rev",
+   "space": "Clubroom",
+   "category": "Food",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 111,
+  "slug": "semester-send-off",
+  "title": {
+   "rendered": "Semester Send-Off"
+  },
+  "content": {
+   "rendered": "<p>Finals are done. One last night with all three buildings before winter break.</p>"
+  },
+  "acf": {
+   "event_date": "2026-12-11",
+   "start_time": "20:00",
+   "building": "honcho",
+   "space": "Community Lounge",
+   "category": "Social",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 112,
+  "slug": "welcome-back-waffles",
+  "title": {
+   "rendered": "Welcome Back Waffles"
+  },
+  "content": {
+   "rendered": "<p>A waffle bar to ease back in after the break. Toppings are out until they are gone.</p>"
+  },
+  "acf": {
+   "event_date": "2027-01-12",
+   "start_time": "10:00",
+   "building": "rev",
+   "space": "Clubroom",
+   "category": "Food",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 113,
+  "slug": "vinyl-night",
+  "title": {
+   "rendered": "Vinyl Night"
+  },
+  "content": {
+   "rendered": "<p>Bring a record or pick from the crate. Low lights, good speakers and no playlist.</p>"
+  },
+  "acf": {
+   "event_date": "2027-01-14",
+   "start_time": "20:00",
+   "building": "honcho",
+   "space": "Community Lounge",
+   "category": "Social",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 114,
+  "slug": "game-day-watch-party",
+  "title": {
+   "rendered": "Game Day Watch Party"
+  },
+  "content": {
+   "rendered": "<p>Wings, yard games and the game on the big screen.</p>"
+  },
+  "acf": {
+   "event_date": "2027-01-16",
+   "start_time": "14:00",
+   "building": "otto",
+   "space": "Pool Deck",
+   "category": "Game Day",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ },
+ {
+  "id": 115,
+  "slug": "rooftop-movie-night",
+  "title": {
+   "rendered": "Rooftop Movie Night"
+  },
+  "content": {
+   "rendered": "<p>A movie under the sky with blankets and popcorn. Residents vote on the pick the week before.</p>"
+  },
+  "acf": {
+   "event_date": "2027-01-19",
+   "start_time": "19:00",
+   "building": "rev",
+   "space": "Sundeck",
+   "category": "Social",
+   "partiful_url": "https://partiful.com/",
+   "featured": false
+  },
+  "_embedded": {
+   "wp:featuredmedia": []
+  }
+ }
+]

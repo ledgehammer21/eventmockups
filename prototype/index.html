@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rounds: working prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#2E1110;color:#FBF6EF;font:18px/1.5 'Libre Franklin',Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:clamp(40px,8vw,88px) 24px}
+h1{margin:0 0 12px;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.05}
+h2{margin:44px 0 12px;font-size:22px}
+p{margin:0 0 20px;max-width:38em}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;align-items:baseline;padding:20px 24px;background:#3D1B19;color:#FBF6EF;text-decoration:none}
+li a:hover{background:#55302D}
+a:focus-visible{outline:3px solid #F3B244;outline-offset:3px}
+b{font-size:22px}small{font-size:16px;color:#D9D1C6}
+pre{margin:0;padding:20px 24px;background:#3D1B19;overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
+ol{margin:0;padding-left:1.2em;max-width:38em}ol li{margin-bottom:8px}
+p a{color:#F3B244}
+</style>
+</head>
+<body>
+<main>
+<h1>The Rounds: working prototype</h1>
+<p>One events calendar for Rev, Otto and Honcho. Events are entered once and appear on all three sites. Each page below is a stand-in for one property site with the same widget embedded.</p>
+<ul>
+<li><a href="rev.html"><b>On the Rev site</b><small>Opens showing all three buildings</small></a></li>
+<li><a href="otto.html"><b>On the Otto site</b><small>Opens pre-filtered to Otto</small></a></li>
+<li><a href="honcho.html"><b>On the Honcho site</b><small>Opens showing all three buildings</small></a></li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li>Staff create the event in Partiful, then add it once to the shared events list with the Partiful link.</li>
+<li>The widget reads that list and draws the calendar and each event page.</li>
+<li>All three sites load the same widget, so they update together.</li>
+<li>The RSVP button on an event opens its Partiful page.</li>
+</ol>
+<h2>What goes on each site</h2>
+<pre>&lt;div id="the-rounds" data-feed="FEED_URL"&gt;&lt;/div&gt;
+&lt;script src="rounds.js" defer&gt;&lt;/script&gt;</pre>
+<p style="margin-top:20px">Events here are placeholders, read from <a href="events.json">a sample feed</a> shaped like the WordPress feed the live version would use. Dates are pinned to December 2, 2026 so the demo stays populated. Technical notes for Resi are in <a href="https://github.com/ledgehammer21/eventmockups/blob/main/prototype/README.md">the README</a>.</p>
+</main>
+</body>
+</html>
