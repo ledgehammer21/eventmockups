@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rounds: staff view (prototype)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF6EF;color:#2E1110;font:17px/1.45 'Libre Franklin',Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:clamp(32px,6vw,72px) 24px}
+h1{margin:0 0 10px;font-size:clamp(30px,5vw,46px);line-height:1.05}
+h2{margin:0;font-size:22px}
+p{margin:0 0 18px;max-width:40em}
+a{color:#2E1110}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 32px}
+button{font:inherit;font-weight:600;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:#2E1110;color:#FBF6EF;cursor:pointer}
+button.alt{background:#E4D9CA;color:#2E1110}
+button:focus-visible,a:focus-visible{outline:3px solid #2E1110;outline-offset:3px}
+.ev{margin-bottom:10px;padding:20px 24px;background:#F1E6D4}
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between}
+.meta{font-size:15px}
+.nums{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600;font-size:15px}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th{text-align:left;font-weight:600;padding:8px 12px;background:#E4D9CA}
+td{padding:8px 12px}
+tr:nth-child(even) td{background:#F8F0E3}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">Back to the prototype index</a></p>
+<h1>Staff view</h1>
+<p>Every event with its guest limit, RSVP count and waitlist. Names and emails listed here are the RSVPs made in this browser during the demo; the starting counts are placeholders. In the live version this lives in the site admin and shows everyone.</p>
+<div class="bar"><button type="button" id="csv">Copy guest list as CSV</button><button type="button" class="alt" id="clear">Clear demo RSVPs</button><span id="msg" role="status" style="align-self:center"></span></div>
+<div id="out"></div>
+</main>
+<script>
+var KEY = 'rounds-demo-rsvps', NAMES = { rev: 'Rev', otto: 'Otto', honcho: 'Honcho' };
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (x) { return []; } }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+var EVENTS = [];
+function render() {
+  var rs = load();
+  document.getElementById('out').innerHTML = EVENTS.map(function (p) {
+    var a = p.acf, mine = rs.filter(function (r) { return r.event === p.slug; });
+    var going = (+a.rsvp_count || 0) + mine.filter(function (r) { return r.status === 'confirmed'; }).length;
+    var wait = mine.filter(function (r) { return r.status === 'waitlist'; }).length;
+    return '<section class="ev"><div class="top"><div><h2>' + esc(p.title.rendered) + '</h2><p class="meta" style="margin:4px 0 0">' + a.event_date + ' at ' + a.start_time + ' · ' + esc(a.space) + ' at ' + NAMES[a.building] + '</p></div>' +
+      '<div class="nums"><span>' + going + ' going</span><span>' + (a.capacity ? 'Limit ' + a.capacity : 'No limit') + '</span><span>' + wait + ' on waitlist</span></div></div>' +
+      (mine.length ? '<div class="scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Status</th><th>RSVP made</th></tr></thead><tbody>' + mine.map(function (r) {
+        return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.email) + '</td><td>' + (r.status === 'waitlist' ? 'Waitlist' : 'Going') + '</td><td>' + new Date(r.at).toLocaleString() + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '') + '</section>';
+  }).join('');
+}
+fetch('events.json').then(function (r) { return r.json(); }).then(function (d) { EVENTS = d; render(); });
+document.getElementById('clear').addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (x) {} document.getElementById('msg').textContent = 'Cleared.'; render(); });
+document.getElementById('csv').addEventListener('click', function () {
+  var rows = [['Event', 'Name', 'Email', 'Status']].concat(load().map(function (r) { return [r.title, r.name, r.email, r.status]; }));
+  var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+  var m = document.getElementById('msg');
+  navigator.clipboard.writeText(csv).then(function () { m.textContent = 'Copied ' + (rows.length - 1) + ' RSVPs.'; }, function () { m.textContent = 'Copy was blocked by the browser.'; });
+});
+</script>
+</body>
+</html>

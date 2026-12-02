@@ -33,19 +33,20 @@ p a{color:#F3B244}
 </ul>
 <h2>How it works</h2>
 <ol>
-<li>Staff create the event in Partiful and design its poster there, as they do today.</li>
-<li>They add the event once to the shared events list: name, date, time, building, space, and the Partiful link.</li>
-<li>They upload the same poster as the event's image. Events without one show the host building's color and logo instead, as every event in this demo does.</li>
-<li>The widget reads that list and draws the calendar and each event page.</li>
-<li>All three sites load the same widget, so they update together.</li>
-<li>The RSVP button on an event opens its Partiful page.</li>
+<li>Staff add an event once to the shared events list: name, date, time, building, space, a photo, and an optional guest limit.</li>
+<li>The widget reads that list and draws the calendar and each event page on all three sites.</li>
+<li>Residents RSVP on the event page with a name and email. No account and no other app.</li>
+<li>They get a confirmation email and links to add the event to their calendar.</li>
+<li>When an event with a limit fills up, new RSVPs join a waitlist.</li>
+<li>Staff see every RSVP and waitlist in one place and can export it.</li>
 </ol>
-<h2>About event images</h2>
-<p>Partiful has no official connection for pulling events or posters into another site, so the poster is uploaded to the events list by hand. One shortcut for Resi to test: when an event is saved, have the site fetch the poster from the public Partiful link, so staff only paste the link. That is untested, would only work for public events, and depends on Partiful not changing its pages.</p>
+<p style="margin-top:20px">Try it: open any site above, pick an event and RSVP. Sunset Yoga is full, so it shows the waitlist. Then open <a href="staff.html">the staff view</a> to see your RSVP come through.</p>
+<h2>What is simulated here</h2>
+<p>This demo has no server behind it. RSVPs are kept in your own browser, so each person testing only sees their own, and no confirmation email is actually sent. In the live version the RSVPs are saved on the site and the emails go out for real.</p>
 <h2>What goes on each site</h2>
 <pre>&lt;div id="the-rounds" data-feed="FEED_URL"&gt;&lt;/div&gt;
 &lt;script src="rounds.js" defer&gt;&lt;/script&gt;</pre>
-<p style="margin-top:20px">Events here are placeholders, read from <a href="events.json">a sample feed</a> shaped like the WordPress feed the live version would use. Dates are pinned to December 2, 2026 so the demo stays populated. Technical notes for Resi are in <a href="https://github.com/ledgehammer21/eventmockups/blob/main/prototype/README.md">the README</a>.</p>
+<p style="margin-top:20px">Events and guest counts here are placeholders, read from <a href="events.json">a sample feed</a> shaped like the WordPress feed the live version would use. Dates are pinned to December 2, 2026 so the demo stays populated. Technical notes for Resi are in <a href="https://github.com/ledgehammer21/eventmockups/blob/main/prototype/README.md">the README</a>.</p>
 </main>
 </body>
 </html>

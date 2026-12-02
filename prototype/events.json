@@ -14,8 +14,9 @@
    "building": "otto",
    "space": "Community Lounge",
    "category": "Social",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 60,
+   "rsvp_count": 41
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -36,8 +37,9 @@
    "building": "rev",
    "space": "SkyDeck",
    "category": "Food",
-   "partiful_url": "https://partiful.com/",
-   "featured": true
+   "featured": true,
+   "capacity": 40,
+   "rsvp_count": 31
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -58,8 +60,9 @@
    "building": "otto",
    "space": "Clubhouse Cafe",
    "category": "Food",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 40,
+   "rsvp_count": 31
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -80,8 +83,9 @@
    "building": "honcho",
    "space": "Pool Deck",
    "category": "Food",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 40,
+   "rsvp_count": 31
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -102,8 +106,9 @@
    "building": "honcho",
    "space": "Pool Deck",
    "category": "Social",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -124,8 +129,9 @@
    "building": "otto",
    "space": "Clubhouse Cafe",
    "category": "Food",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -146,8 +152,9 @@
    "building": "rev",
    "space": "SkyDeck",
    "category": "Fitness",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 20,
+   "rsvp_count": 20
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -168,8 +175,9 @@
    "building": "otto",
    "space": "Genius Lounge",
    "category": "Study",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -190,8 +198,9 @@
    "building": "otto",
    "space": "Pool Deck",
    "category": "Study",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -212,8 +221,9 @@
    "building": "rev",
    "space": "Clubroom",
    "category": "Food",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 80,
+   "rsvp_count": 12
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -234,8 +244,9 @@
    "building": "honcho",
    "space": "Community Lounge",
    "category": "Social",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -256,8 +267,9 @@
    "building": "rev",
    "space": "Clubroom",
    "category": "Food",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -278,8 +290,9 @@
    "building": "honcho",
    "space": "Community Lounge",
    "category": "Social",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -300,8 +313,9 @@
    "building": "otto",
    "space": "Pool Deck",
    "category": "Game Day",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []
@@ -322,8 +336,9 @@
    "building": "rev",
    "space": "Sundeck",
    "category": "Social",
-   "partiful_url": "https://partiful.com/",
-   "featured": false
+   "featured": false,
+   "capacity": 0,
+   "rsvp_count": 0
   },
   "_embedded": {
    "wp:featuredmedia": []

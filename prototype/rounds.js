@@ -3,6 +3,8 @@
            <script src="rounds.js" defer></script>
    Optional attributes on the div:
      data-building="rev|otto|honcho"  open pre-filtered to one building
+     data-rsvp="RSVP_ENDPOINT_URL"    where RSVPs are posted; without it the widget
+                                      runs in demo mode and keeps RSVPs in this browser
      data-today="YYYY-MM-DD"          pin "today" (demo use only) */
 (function () {
   var script = document.currentScript;
@@ -87,6 +89,18 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
 .facts b{display:block;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#4A2A27}\
 .info .btn{min-height:54px;margin-top:8px;padding:0 30px;font-size:18px}\
 .info .note{font-size:15px;color:#4A2A27}\
+.form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:440px;margin-top:8px}\
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}\
+.form input{min-height:50px;padding:0 16px;border:0;border-radius:10px;background:#EDE4D8;color:var(--ground);font:inherit}\
+.form input:focus-visible{outline:3px solid var(--ground);outline-offset:2px}\
+.form .btn{align-self:flex-start;cursor:pointer}\
+.err{color:#8A1C1C;font-weight:600;font-size:15px}\
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}\
+.done{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:100%;margin-top:8px;padding:22px;border-radius:12px;background:#EDE4D8}\
+.done h2{font-weight:700;font-size:22px;line-height:1.2}\
+.links{display:flex;flex-wrap:wrap;gap:10px}\
+.info .btn.alt,.btn.alt{min-height:46px;margin-top:0;padding:0 20px;font-size:16px;background:#D9CDBC;color:var(--ground);cursor:pointer}\
+.btn.alt:hover{background:#CDBFAB}\
 .host{display:flex;align-items:center;gap:18px}.host h2{font-weight:700;font-size:22px}.host p{color:var(--mute)}\
 .side h3{font-weight:600;font-size:17px;padding-top:4px}\
 .side li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:52px;margin-top:6px;padding:0 16px;border-radius:8px;background:#4D2825;text-decoration:none}\
@@ -103,7 +117,8 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
     var dt = new Date(+d[0], +d[1] - 1, +d[2]);
     return { id: p.slug || String(p.id), title: text(p.title && p.title.rendered), desc: text(p.content && p.content.rendered),
       y: +d[0], m: +d[1] - 1, d: +d[2], key: a.event_date, wd: dt.getDay(), time: fmtTime(a.start_time), sort: a.event_date + 'T' + a.start_time,
-      b: B[a.building] ? a.building : 'rev', space: a.space || '', cat: a.category || 'Social', url: a.partiful_url || '', featured: !!a.featured,
+      b: B[a.building] ? a.building : 'rev', space: a.space || '', cat: a.category || 'Social', featured: !!a.featured,
+      start: a.start_time || '00:00', end: a.end_time || '', cap: +a.capacity || 0, base: +a.rsvp_count || 0,
       img: media && media.source_url ? media.source_url : '' };
   }
 
@@ -115,7 +130,39 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
     var todayKey = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
     var pre = B[host.dataset.building] ? host.dataset.building : null;
     var sel = { rev: !pre || pre === 'rev', otto: !pre || pre === 'otto', honcho: !pre || pre === 'honcho' };
-    var cat = 'All', EVENTS = [], month = 0, months = [];
+    var cat = 'All', EVENTS = [], month = 0, months = [], current = null, err = '', draft = { n: '', e: '' };
+    var KEY = 'rounds-demo-rsvps';
+    function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (x) { return []; } }
+    function store(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (x) {} }
+    function mine(e) { return load().filter(function (r) { return r.event === e.id; })[0] || null; }
+    function taken(e) { return e.base + load().filter(function (r) { return r.event === e.id && r.status === 'confirmed'; }).length; }
+    function isFull(e) { return e.cap > 0 && taken(e) >= e.cap; }
+    function stamp(d) { function p(n) { return ('0' + n).slice(-2); } return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + 'T' + p(d.getHours()) + p(d.getMinutes()) + '00'; }
+    function span(e) {
+      var s = e.start.split(':'), a = new Date(e.y, e.m, e.d, +s[0], +s[1]), b;
+      if (e.end) { var t = e.end.split(':'); b = new Date(e.y, e.m, e.d, +t[0], +t[1]); } else b = new Date(a.getTime() + 2 * 3600000);
+      return [stamp(a), stamp(b)];
+    }
+    function calLinks(e) {
+      var sp = span(e), where = e.space + ', ' + B[e.b].name + ', ' + B[e.b].addr + ', College Station, TX';
+      var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) + '&dates=' + sp[0] + '/' + sp[1] + '&ctz=America/Chicago&location=' + encodeURIComponent(where) + '&details=' + encodeURIComponent(e.desc);
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Rounds//EN', 'BEGIN:VEVENT', 'UID:' + e.id + '@the-rounds', 'DTSTAMP:' + stamp(new Date()), 'DTSTART;TZID=America/Chicago:' + sp[0], 'DTEND;TZID=America/Chicago:' + sp[1], 'SUMMARY:' + e.title.replace(/([,;])/g, '\\$1'), 'LOCATION:' + where.replace(/([,;])/g, '\\$1'), 'DESCRIPTION:' + e.desc.replace(/([,;])/g, '\\$1'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      return '<div class="links"><a class="btn alt" href="' + g + '" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn alt" href="' + href + '" download="' + esc(e.id) + '.ics">Apple or Outlook (.ics)</a></div>';
+    }
+    function rsvpBlock(e) {
+      var r = mine(e);
+      if (r) return '<div class="done" role="status"><h2>' + (r.status === 'waitlist' ? 'You\'re on the waitlist, ' : 'You\'re on the list, ') + esc(r.name.split(' ')[0]) + '.</h2><p>' +
+        (r.status === 'waitlist' ? 'We will email ' + esc(r.email) + ' if a spot opens up.' : 'A confirmation is on its way to ' + esc(r.email) + '.') + '</p>' + (host.dataset.rsvp ? '' : '<p class="note">Demo: nothing is emailed and this RSVP is saved only in this browser.</p>') + calLinks(e) +
+        '<button type="button" class="btn alt" data-cancel="1">Cancel my RSVP</button></div>';
+      var full = isFull(e);
+      return '<form class="form" novalidate>' + (full ? '<p><b>This event is full.</b> Join the waitlist and we will email you if a spot opens.</p>' : '') +
+        '<label>Name<input name="fullname" autocomplete="name" required value="' + esc(draft.n) + '"></label>' +
+        '<label>Email<input name="email" type="email" autocomplete="email" required value="' + esc(draft.e) + '"></label>' +
+        '<label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>' +
+        (err ? '<p class="err" role="alert">' + esc(err) + '</p>' : '') +
+        '<button type="submit" class="btn">' + (full ? 'Join the waitlist' : 'RSVP') + '</button><p class="note">Open to residents of Rev, Otto and Honcho.</p></form>';
+    }
     function isAll() { return sel.rev && sel.otto && sel.honcho; }
     function mk(e) { return e.y * 12 + e.m; }
     function stub(e) { var k = B[e.b]; return '<div class="stub" style="background:' + k.bg + ';color:' + k.fg + '"><small>' + DAY[e.wd].slice(0, 3) + '</small><b>' + e.d + '</b><small>' + MON[e.m].slice(0, 3) + '</small></div>'; }
@@ -124,7 +171,6 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
       return e.img ? '<div class="art" role="img" aria-label="' + esc(e.title) + '" style="background-image:url(&quot;' + esc(e.img) + '&quot;)"></div>'
         : '<div class="art" style="background:' + k.bg + '"><img src="' + BASE + 'assets/' + k.logo + '" alt="" width="' + (k.w * 2.2) + '"></div>';
     }
-    function rsvp(e, label) { return e.url ? '<a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + label + '</a>' : '<p class="note">RSVPs open soon.</p>'; }
 
     function renderList() {
       var all = isAll();
@@ -148,11 +194,11 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
         '<button type="button" data-f="all" aria-pressed="' + all + '"><span class="disc" style="background:#3D1B19"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="10" r="7" fill="#F3B244"/><circle cx="37" cy="33" r="7" fill="#E9E8DA"/><circle cx="11" cy="33" r="7" fill="#889AAB"/></svg></span>All three</button>' +
         IDS.map(function (id) { var k = B[id]; return '<button type="button" data-f="' + id + '" aria-pressed="' + sel[id] + '"><span class="disc" style="background:' + k.bg + '"><img src="' + BASE + 'assets/' + k.logo + '" alt="" width="' + k.w + '"></span>' + k.name + '</button>'; }).join('') +
         '</div></section>' +
-        (feat ? '<section class="feature" aria-label="Featured event"><div class="copy"><p class="when">' + DAY[feat.wd] + ', ' + MON[feat.m] + ' ' + feat.d + ' · ' + feat.time + '</p><h2>' + esc(feat.title) + '</h2><p>' + esc(feat.desc) + '</p><a class="btn" href="#rounds-' + esc(feat.id) + '">See details</a></div>' + art(feat) + '</section>' : '') +
+        (feat ? '<section class="feature" aria-label="Featured event"><div class="copy"><p class="when">' + DAY[feat.wd] + ', ' + MON[feat.m] + ' ' + feat.d + ' · ' + feat.time + '</p><h2>' + esc(feat.title) + '</h2><p>' + esc(feat.desc) + '</p><a class="btn" href="#rounds-' + esc(feat.id) + '">' + (mine(feat) ? 'You\'re going' : 'RSVP') + '</a></div>' + art(feat) + '</section>' : '') +
         '<section class="main"><div class="list"><div class="head"><h2>' + MON[m] + '</h2><p aria-live="polite">' + list.length + (list.length === 1 ? ' event' : ' events') + '</p></div>' +
         '<div class="cats" role="group" aria-label="Filter by type">' + cats.map(function (c) { return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
         '<div class="tickets">' + (list.length ? list.map(function (e) {
-          return '<a class="ticket" href="#rounds-' + esc(e.id) + '">' + stub(e) + '<div class="body"><div><h3>' + esc(e.title) + '</h3><p>' + e.time + ' · ' + esc(e.space) + ' at ' + B[e.b].name + '</p></div><div class="act"><span class="cat">' + esc(e.cat) + '</span><span class="pill">Details</span></div></div></a>';
+          return '<a class="ticket" href="#rounds-' + esc(e.id) + '">' + stub(e) + '<div class="body"><div><h3>' + esc(e.title) + '</h3><p>' + e.time + ' · ' + esc(e.space) + ' at ' + B[e.b].name + '</p></div><div class="act"><span class="cat">' + (isFull(e) && !mine(e) ? 'Waitlist only' : esc(e.cat)) + '</span><span class="pill">' + (mine(e) ? (mine(e).status === 'waitlist' ? 'Waitlisted' : 'Going') : 'RSVP') + '</span></div></div></a>';
         }).join('') : '<p class="empty">Nothing matches that mix this month. Try another building or switch back to All.</p>') + '</div></div>' +
         '<aside aria-label="Month calendar"><div class="cal-head"><h2>' + MON[m] + ' ' + y + '</h2><div><button type="button" data-m="-1" aria-label="Previous month"' + (mi <= 0 ? ' disabled' : '') + '>‹</button><button type="button" data-m="1" aria-label="Next month"' + (mi >= months.length - 1 ? ' disabled' : '') + '>›</button></div></div>' +
         '<div class="g7 dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="g7">' + cells + '</div>' +
@@ -160,13 +206,13 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
     }
 
     function renderEvent(e) {
-      var k = B[e.b];
+      var k = B[e.b]; current = e;
       var more = EVENTS.filter(function (x) { return x.b === e.b && x.id !== e.id && x.key >= todayKey; }).slice(0, 4);
       app.innerHTML = '<a class="back" href="#rounds">Back to all events</a>' +
         '<section class="main" style="padding-top:20px"><div class="list"><article class="big">' + art(e) + '<div class="lower">' + stub(e) +
         '<div class="info"><p class="cat">' + esc(e.cat) + '</p><h1>' + esc(e.title) + '</h1><p class="lede">' + esc(e.desc) + '</p>' +
         '<ul class="facts"><li><b>When</b>' + DAY[e.wd] + ', ' + MON[e.m] + ' ' + e.d + ' at ' + e.time + '</li><li><b>Where</b>' + esc(e.space) + ' at ' + k.name + '</li></ul>' +
-        rsvp(e, 'RSVP on Partiful') + '</div></div></article></div>' +
+        rsvpBlock(e) + '</div></div></article></div>' +
         '<aside class="side" aria-label="Host building"><div class="host"><span class="disc" style="background:' + k.bg + '"><img src="' + BASE + 'assets/' + k.logo + '" alt="" width="' + k.w + '"></span><div><h2>Hosted at ' + k.name + '</h2><p>' + k.addr + '</p></div></div><p>Open to residents of Rev, Otto and Honcho.</p>' +
         (more.length ? '<h3>More at ' + k.name + '</h3><ul>' + more.map(function (x) { return '<li><a href="#rounds-' + esc(x.id) + '"><span>' + esc(x.title) + '</span><span>' + MON[x.m].slice(0, 3) + ' ' + x.d + '</span></a></li>'; }).join('') + '</ul>' : '') + '</aside></section>';
     }
@@ -178,7 +224,8 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
       if (scroll && h.indexOf('#rounds') === 0) host.scrollIntoView({ block: 'start' });
     }
     root.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button'); if (!b) return;
+      var b = ev.target.closest('button'); if (!b || b.type === 'submit') return;
+      if (b.dataset.cancel && current) { store(load().filter(function (r) { return r.event !== current.id; })); renderEvent(current); return; }
       if (b.dataset.f) {
         var id = b.dataset.f;
         if (id === 'all') sel = { rev: true, otto: true, honcho: true };
@@ -188,7 +235,20 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
       else if (b.dataset.m) { var i = months.indexOf(month) + (+b.dataset.m); if (months[i] != null) month = months[i]; }
       renderList();
     });
-    window.addEventListener('hashchange', function () { route(true); });
+    root.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var f = ev.target, e = current; if (!e || f.elements.company.value) return;
+      draft = { n: f.elements.fullname.value.trim(), e: f.elements.email.value.trim() };
+      if (!draft.n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(draft.e)) { err = 'Enter your name and a valid email address.'; renderEvent(e); return; }
+      function finish(status) { var l = load(); l.push({ event: e.id, title: e.title, name: draft.n, email: draft.e, status: status, at: Date.now() }); store(l); err = ''; renderEvent(e); }
+      if (host.dataset.rsvp) {
+        fetch(host.dataset.rsvp, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: e.id, name: draft.n, email: draft.e }) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (d) { finish(d.status === 'waitlist' ? 'waitlist' : 'confirmed'); })
+          .catch(function () { err = 'That did not go through. Please try again.'; renderEvent(e); });
+      } else finish(isFull(e) ? 'waitlist' : 'confirmed');
+    });
+    window.addEventListener('hashchange', function () { err = ''; route(true); });
 
     fetch(host.dataset.feed).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (posts) {
       EVENTS = posts.map(normalize).filter(function (e) { return e.key; }).sort(function (a, b) { return a.sort < b.sort ? -1 : 1; });
