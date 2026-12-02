@@ -130,7 +130,7 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
     var todayKey = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
     var pre = B[host.dataset.building] ? host.dataset.building : null;
     var sel = { rev: !pre || pre === 'rev', otto: !pre || pre === 'otto', honcho: !pre || pre === 'honcho' };
-    var cat = 'All', EVENTS = [], month = 0, months = [], current = null, err = '', draft = { n: '', e: '' };
+    var cat = 'All', EVENTS = [], month = 0, months = [], current = null, err = '', draft = { n: '', e: '', p: '' };
     var KEY = 'rounds-demo-rsvps';
     function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (x) { return []; } }
     function store(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (x) {} }
@@ -153,15 +153,16 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
     function rsvpBlock(e) {
       var r = mine(e);
       if (r) return '<div class="done" role="status"><h2>' + (r.status === 'waitlist' ? 'You\'re on the waitlist, ' : 'You\'re on the list, ') + esc(r.name.split(' ')[0]) + '.</h2><p>' +
-        (r.status === 'waitlist' ? 'We will email ' + esc(r.email) + ' if a spot opens up.' : 'A confirmation is on its way to ' + esc(r.email) + '.') + '</p>' + (host.dataset.rsvp ? '' : '<p class="note">Demo: nothing is emailed and this RSVP is saved only in this browser.</p>') + calLinks(e) +
+        (r.status === 'waitlist' ? 'We will email and text you if a spot opens up.' : 'A confirmation is on its way by email and text.') + '</p>' + (host.dataset.rsvp ? '' : '<p class="note">Demo: nothing is emailed or texted and this RSVP is saved only in this browser.</p>') + calLinks(e) +
         '<button type="button" class="btn alt" data-cancel="1">Cancel my RSVP</button></div>';
       var full = isFull(e);
       return '<form class="form" novalidate>' + (full ? '<p><b>This event is full.</b> Join the waitlist and we will email you if a spot opens.</p>' : '') +
         '<label>Name<input name="fullname" autocomplete="name" required value="' + esc(draft.n) + '"></label>' +
         '<label>Email<input name="email" type="email" autocomplete="email" required value="' + esc(draft.e) + '"></label>' +
+        '<label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="' + esc(draft.p) + '"></label>' +
         '<label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>' +
         (err ? '<p class="err" role="alert">' + esc(err) + '</p>' : '') +
-        '<button type="submit" class="btn">' + (full ? 'Join the waitlist' : 'RSVP') + '</button><p class="note">Open to residents of Rev, Otto and Honcho.</p></form>';
+        '<button type="submit" class="btn">' + (full ? 'Join the waitlist' : 'RSVP') + '</button><p class="note">We will email and text you about this event only. Message and data rates may apply. Open to residents of Rev, Otto and Honcho.</p></form>';
     }
     function isAll() { return sel.rev && sel.otto && sel.honcho; }
     function mk(e) { return e.y * 12 + e.m; }
@@ -238,11 +239,12 @@ aside{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px;pad
     root.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var f = ev.target, e = current; if (!e || f.elements.company.value) return;
-      draft = { n: f.elements.fullname.value.trim(), e: f.elements.email.value.trim() };
-      if (!draft.n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(draft.e)) { err = 'Enter your name and a valid email address.'; renderEvent(e); return; }
-      function finish(status) { var l = load(); l.push({ event: e.id, title: e.title, name: draft.n, email: draft.e, status: status, at: Date.now() }); store(l); err = ''; renderEvent(e); }
+      draft = { n: f.elements.fullname.value.trim(), e: f.elements.email.value.trim(), p: f.elements.phone.value.trim() };
+      var digits = draft.p.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+      if (!draft.n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(draft.e) || digits.length !== 10) { err = 'Enter your name, a valid email address and a 10-digit mobile number.'; renderEvent(e); return; }
+      function finish(status) { var l = load(); l.push({ event: e.id, title: e.title, name: draft.n, email: draft.e, phone: draft.p, status: status, at: Date.now() }); store(l); err = ''; renderEvent(e); }
       if (host.dataset.rsvp) {
-        fetch(host.dataset.rsvp, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: e.id, name: draft.n, email: draft.e }) })
+        fetch(host.dataset.rsvp, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: e.id, name: draft.n, email: draft.e, phone: draft.p }) })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
           .then(function (d) { finish(d.status === 'waitlist' ? 'waitlist' : 'confirmed'); })
           .catch(function () { err = 'That did not go through. Please try again.'; renderEvent(e); });

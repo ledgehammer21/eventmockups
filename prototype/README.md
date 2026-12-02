@@ -49,15 +49,16 @@ Past events are hidden automatically. With no featured image, the event shows it
 
 ## RSVPs
 
-Residents RSVP inside the widget with a name and email. The widget sends:
+Residents RSVP inside the widget with a name, email and mobile number. The widget sends:
 
-`POST {data-rsvp}` with JSON `{"event": "<slug>", "name": "...", "email": "..."}`
+`POST {data-rsvp}` with JSON `{"event": "<slug>", "name": "...", "email": "...", "phone": "..."}`
 
 and expects `{"status": "confirmed"}` or `{"status": "waitlist"}` back. The server is expected to:
 
 - store the RSVP against the event, and ignore a repeat from the same email
 - return `waitlist` once confirmed RSVPs reach `capacity`, and promote the next person when someone cancels
-- send the confirmation email, including a cancel link
+- send the confirmation by email (with a cancel link) and by text
+- send texts through an SMS provider, with opt-out handling (reply STOP) and consent wording the client has approved
 - expose the running count as `acf.rsvp_count` in the feed
 - give staff a guest list per event with export
 - reject spam (the form includes a hidden `company` honeypot field; add rate limiting server-side)
@@ -74,11 +75,12 @@ Guest names and counts are never shown publicly. Calendar links (Google, and an 
 4. Where should `rounds.js` and its assets be hosted: on one of the sites, or separately?
 5. Does any caching or security layer on the sites block REST requests or third-party scripts?
 6. Can the master site store RSVPs and send confirmation emails reliably (what does it use for outgoing mail)?
-7. Can the RSVP endpoint accept cross-origin POSTs from the other two domains?
-8. Who is responsible for the resident emails collected, and does each site's privacy policy cover it?
+7. Which SMS provider would send the texts, who holds that account, and who registers the sending number?
+8. Can the RSVP endpoint accept cross-origin POSTs from the other two domains?
+9. Who is responsible for the resident emails and mobile numbers collected, and does each site's privacy policy cover it?
 
 ## Not in this prototype
 
 - Real events, images and guest counts (placeholders throughout)
-- A server: RSVPs are saved in the visitor's browser and no email is sent
+- A server: RSVPs are saved in the visitor's browser and no email or text is sent
 - Licensed brand fonts
