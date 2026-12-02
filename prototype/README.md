@@ -79,6 +79,8 @@ Guest names and counts are never shown publicly. Calendar links (Google, and an 
 8. Can the RSVP endpoint accept cross-origin POSTs from the other two domains?
 9. Who is responsible for the resident emails and mobile numbers collected, and does each site's privacy policy cover it?
 
+10. Would it be easier to run events and RSVPs through Eventbrite or a similar service instead of building this? In that version staff create each event there, your server pulls the event list for the widget, and the RSVP button opens that service's sign-up. If you have a platform you already use for this on other properties, we would like to hear it.
+
 ## Not in this prototype
 
 - Real events, images and guest counts (placeholders throughout)
