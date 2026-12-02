@@ -44,6 +44,12 @@ Fields read per event (see `events.json` for a full sample):
 
 Past events are hidden automatically. With no featured image, the event shows its building's color and logo.
 
+## Event images
+
+Staff design the poster in Partiful, then upload the same file as the event's featured image. There is no official Partiful API, so nothing syncs it.
+
+Optional, untested: on save, fetch the public Partiful URL server-side and read its preview image (for example an `og:image` tag) into the featured image, so staff only paste the link. This would only work for public events and could break if Partiful changes its pages, so the manual upload should stay as the fallback.
+
 ## Open questions for Resi
 
 1. Can a custom script run in a YOOtheme HTML element on these sites, or is an iframe required?
@@ -51,6 +57,7 @@ Past events are hidden automatically. With no featured image, the event shows it
 3. Can that feed be read from the other two domains (cross-origin GET)?
 4. Where should `rounds.js` and its assets be hosted: on one of the sites, or separately?
 5. Does any caching or security layer on the sites block REST requests or third-party scripts?
+6. Is the optional poster fetch from the Partiful link (see Event images) feasible on your hosting?
 
 ## Not in this prototype
 

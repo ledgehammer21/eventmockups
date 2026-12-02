@@ -33,11 +33,15 @@ p a{color:#F3B244}
 </ul>
 <h2>How it works</h2>
 <ol>
-<li>Staff create the event in Partiful, then add it once to the shared events list with the Partiful link.</li>
+<li>Staff create the event in Partiful and design its poster there, as they do today.</li>
+<li>They add the event once to the shared events list: name, date, time, building, space, and the Partiful link.</li>
+<li>They upload the same poster as the event's image. Events without one show the host building's color and logo instead, as every event in this demo does.</li>
 <li>The widget reads that list and draws the calendar and each event page.</li>
 <li>All three sites load the same widget, so they update together.</li>
 <li>The RSVP button on an event opens its Partiful page.</li>
 </ol>
+<h2>About event images</h2>
+<p>Partiful has no official connection for pulling events or posters into another site, so the poster is uploaded to the events list by hand. One shortcut for Resi to test: when an event is saved, have the site fetch the poster from the public Partiful link, so staff only paste the link. That is untested, would only work for public events, and depends on Partiful not changing its pages.</p>
 <h2>What goes on each site</h2>
 <pre>&lt;div id="the-rounds" data-feed="FEED_URL"&gt;&lt;/div&gt;
 &lt;script src="rounds.js" defer&gt;&lt;/script&gt;</pre>
